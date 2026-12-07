@@ -1,0 +1,14 @@
+@layer vector.css
+
+@function --vec-dot(--ax, --ay, --bx, --by)   { result: calc(var(--ax)*var(--bx) + var(--ay)*var(--by)); }
+@function --vec-wedge(--ax, --ay, --bx, --by) { result: calc(var(--ax)*var(--by) - var(--ay)*var(--bx)); }
+@function --vec-len(--x, --y)                 { result: hypot(var(--x), var(--y)); }
+@function --vec-dist(--x1, --y1, --x2, --y2)  { result: hypot(calc(var(--x2) - var(--x1)), calc(var(--y2) - var(--y1))); }
+@function --vec-heading(--dx, --dy)           { result: atan2(var(--dy), var(--dx)); }
+@function --vec-lerp(--a, --b, --t)           { result: calc(var(--a) + (var(--b) - var(--a)) * var(--t)); }
+@function --vec-polx(--r, --a <angle>)        { result: calc(var(--r) * sin(var(--a))); }
+@function --vec-poly(--r, --a <angle>)        { result: calc(var(--r) * cos(var(--a))); }
+@function --vec-tri(--ax, --ay, --bx, --by, --cx, --cy) {
+  result: calc(.5 * ((var(--bx) - var(--ax)) * (var(--cy) - var(--ay))
+                   - (var(--by) - var(--ay)) * (var(--cx) - var(--ax))));
+}
