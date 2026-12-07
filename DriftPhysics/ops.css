@@ -1,0 +1,62 @@
+@property --vec-t { syntax:'<number>'; inherits:true; initial-value:0; }
+@keyframes vec-clock { to { --vec-t: 6; } }
+
+@layer vec.drift {
+  /* y-up math coordinates, heading ψ measured clockwise from "up" */
+  :where(vec-drift, vec-particle, [vec-drift]){
+    /* inputs: --vx --vy (m/s)  --psi (angle)  --m  --mu  --g  --R  --tauF --tauL  --k */
+    --vec-fx: sin(var(--psi, 0deg));                    /* heading unit vector f */
+    --vec-fy: cos(var(--psi, 0deg));
+    --vec-speed: hypot(var(--vx), var(--vy));
+
+    /* dot and wedge decomposition */
+    --vec-fwd:  calc(var(--vx) * var(--vec-fx) + var(--vy) * var(--vec-fy));   /* v·f  */
+    --vec-lat:  calc(var(--vec-fx) * var(--vy) - var(--vec-fy) * var(--vx));   /* f∧v, left positive */
+    --vec-tanb: calc(var(--vec-lat) / var(--vec-fwd));                         /* needs fwd ≠ 0 */
+
+    /* energy, work, power, torque, angular momentum
+       inputs: --Fx --Fy --sx --sy (displacement) --px --py (position) */
+    --vec-ke:     calc(.5 * var(--m) * (var(--vx) * var(--vx) + var(--vy) * var(--vy)));
+    --vec-power:  calc(var(--Fx) * var(--vx) + var(--Fy) * var(--vy));
+    --vec-work:   calc(var(--Fx) * var(--sx) + var(--Fy) * var(--sy));
+    --vec-torque: calc(var(--px) * var(--Fy) - var(--py) * var(--Fx));
+    --vec-L:      calc(var(--m) * (var(--px) * var(--vy) - var(--py) * var(--vx)));
+
+    /* friction */
+    --vec-fmax: calc(var(--mu) * var(--m) * var(--g, 9.81));
+    --vec-flat: calc(-1 * var(--vec-fmax)
+                  * (exp(2 * var(--k, 3) * var(--vec-tanb)) - 1)
+                  / (exp(2 * var(--k, 3) * var(--vec-tanb)) + 1));      /* −μN·tanh(k tanβ) */
+
+    /* straight Coulomb skid along v̂ */
+    --vec-tstop: calc(var(--vec-speed) / (var(--mu) * var(--g, 9.81)));
+    --vec-dstop: calc(var(--vec-speed) * var(--vec-speed) / (2 * var(--mu) * var(--g, 9.81)));
+    --vec-s: calc(var(--vec-speed) * min(var(--vec-t), var(--vec-tstop))
+                - .5 * var(--mu) * var(--g, 9.81)
+                  * min(var(--vec-t), var(--vec-tstop)) * min(var(--vec-t), var(--vec-tstop)));
+    --vec-skidx: calc(var(--vec-s) * var(--vx) / var(--vec-speed));
+    --vec-skidy: calc(var(--vec-s) * var(--vy) / var(--vec-speed));
+
+    /* drift onset: centripetal demand v²/R against grip μg */
+    --vec-onset:   calc(var(--vec-speed) * var(--vec-speed) / (var(--R) * var(--mu) * var(--g, 9.81)));
+    --vec-vcrit:   sqrt(calc(var(--mu) * var(--g, 9.81) * var(--R)));
+    --vec-drifting: clamp(0, calc((var(--vec-onset) - 1) * 100), 1);     /* 0 = grip, 1 = sliding */
+
+    /* damped drift: forward and lateral speeds decay separately */
+    --vec-ut: calc(var(--vec-fwd) * exp(-1 * var(--vec-t) / var(--tauF)));
+    --vec-wt: calc(var(--vec-lat) * exp(-1 * var(--vec-t) / var(--tauL)));
+    --vec-vtx: calc(var(--vec-ut) * var(--vec-fx) - var(--vec-wt) * var(--vec-fy));  /* v(t) */
+    --vec-vty: calc(var(--vec-ut) * var(--vec-fy) + var(--vec-wt) * var(--vec-fx));
+    /* position: u₀τF(1−e^(−t/τF)) along f, w₀τL(1−e^(−t/τL)) along left */
+    --vec-dF: calc(var(--vec-fwd) * var(--tauF) * (1 - exp(-1 * var(--vec-t) / var(--tauF))));
+    --vec-dL: calc(var(--vec-lat) * var(--tauL) * (1 - exp(-1 * var(--vec-t) / var(--tauL))));
+    --vec-posx: calc(var(--vec-dF) * var(--vec-fx) - var(--vec-dL) * var(--vec-fy));
+    --vec-posy: calc(var(--vec-dF) * var(--vec-fy) + var(--vec-dL) * var(--vec-fx));
+
+    /* particle drift in a field; inputs: --Ex --Ey --Bz --q */
+    --vec-exbx: calc(var(--Ey) / var(--Bz));                      /* v_d = (E×B)/B² */
+    --vec-exby: calc(-1 * var(--Ex) / var(--Bz));
+    --vec-fdx:  calc(var(--Fy) / (var(--q) * var(--Bz)));         /* force drift F×B/(qB²) */
+    --vec-fdy:  calc(-1 * var(--Fx) / (var(--q) * var(--Bz)));
+  }
+}

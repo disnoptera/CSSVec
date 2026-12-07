@@ -1,0 +1,19 @@
+vec-gradient{
+  display:block; min-height:8rem;
+  --dir:90deg; --from:0deg; --at:50% 50%;
+  --vec-stops: var(--vec-c0) var(--vec-p0), var(--vec-c1) var(--vec-p1), var(--vec-c2) var(--vec-p2),
+               var(--vec-c3) var(--vec-p3), var(--vec-c4) var(--vec-p4), var(--vec-c5) var(--vec-p5),
+               var(--vec-c6) var(--vec-p6), var(--vec-c7) var(--vec-p7), var(--vec-c8) var(--vec-p8);
+  background: linear-gradient(var(--space,) var(--dir), var(--vec-stops));
+}
+vec-gradient[type=radial]{ background: radial-gradient(var(--space,) circle at var(--at), var(--vec-stops)); }
+vec-gradient[type=conic] { background: conic-gradient(var(--space,) from var(--from) at var(--at), var(--vec-stops)); }
+vec-gradient[type=conic][golden-angle]{ --from:137.50776405003785deg; }
+
+/* smoother blends where "in oklab" is supported */
+@supports (background: linear-gradient(in oklab, red, blue)) { vec-gradient{ --space: in oklab; } }
+
+/* no pow()/cos(): plain two-color gradient */
+@supports not (width: calc(pow(2, 2) * 1px)) {
+  vec-gradient, vec-gradient[type]{ background: linear-gradient(90deg, #f55, #55f); }
+}

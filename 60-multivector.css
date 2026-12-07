@@ -1,0 +1,60 @@
+@layer vec.mv {
+  vec-mv{
+    /* defaults: zero multivector */
+    --x0:0; --x1:0; --x2:0; --x3:0; --x23:0; --x31:0; --x12:0; --x123:0;
+    --y0:0; --y1:0; --y2:0; --y3:0; --y23:0; --y31:0; --y12:0; --y123:0;
+
+    /* grade 0 */
+    --z0: calc(var(--x0)*var(--y0) - var(--x123)*var(--y123)
+             + var(--x1)*var(--y1) + var(--x2)*var(--y2) + var(--x3)*var(--y3)
+             - var(--x23)*var(--y23) - var(--x31)*var(--y31) - var(--x12)*var(--y12));
+
+    /* grade 1 */
+    --z1: calc(var(--x0)*var(--y1) + var(--y0)*var(--x1)
+             - var(--x123)*var(--y23) - var(--y123)*var(--x23)
+             - (var(--x2)*var(--y12) - var(--x3)*var(--y31))
+             - (var(--x31)*var(--y3) - var(--x12)*var(--y2)));
+    --z2: calc(var(--x0)*var(--y2) + var(--y0)*var(--x2)
+             - var(--x123)*var(--y31) - var(--y123)*var(--x31)
+             - (var(--x3)*var(--y23) - var(--x1)*var(--y12))
+             - (var(--x12)*var(--y1) - var(--x23)*var(--y3)));
+    --z3: calc(var(--x0)*var(--y3) + var(--y0)*var(--x3)
+             - var(--x123)*var(--y12) - var(--y123)*var(--x12)
+             - (var(--x1)*var(--y31) - var(--x2)*var(--y23))
+             - (var(--x23)*var(--y2) - var(--x31)*var(--y1)));
+
+    /* grade 2 */
+    --z23: calc(var(--x0)*var(--y23) + var(--y0)*var(--x23)
+              + var(--x123)*var(--y1) + var(--y123)*var(--x1)
+              + (var(--x2)*var(--y3) - var(--x3)*var(--y2))
+              - (var(--x31)*var(--y12) - var(--x12)*var(--y31)));
+    --z31: calc(var(--x0)*var(--y31) + var(--y0)*var(--x31)
+              + var(--x123)*var(--y2) + var(--y123)*var(--x2)
+              + (var(--x3)*var(--y1) - var(--x1)*var(--y3))
+              - (var(--x12)*var(--y23) - var(--x23)*var(--y12)));
+    --z12: calc(var(--x0)*var(--y12) + var(--y0)*var(--x12)
+              + var(--x123)*var(--y3) + var(--y123)*var(--x3)
+              + (var(--x1)*var(--y2) - var(--x2)*var(--y1))
+              - (var(--x23)*var(--y31) - var(--x31)*var(--y23)));
+
+    /* grade 3 */
+    --z123: calc(var(--x0)*var(--y123) + var(--x123)*var(--y0)
+               + (var(--x1)*var(--y23) + var(--x2)*var(--y31) + var(--x3)*var(--y12))
+               + (var(--x23)*var(--y1) + var(--x31)*var(--y2) + var(--x12)*var(--y3)));
+
+    /* handy derived quantities */
+    --norm2: calc(var(--x0)*var(--x0) + var(--x1)*var(--x1) + var(--x2)*var(--x2) + var(--x3)*var(--x3)
+                + var(--x23)*var(--x23) + var(--x31)*var(--x31) + var(--x12)*var(--x12)
+                + var(--x123)*var(--x123));
+    --rev23: calc(var(--x23) * -1);   /* reverse flips grades 2 and 3 */
+    --rev31: calc(var(--x31) * -1);
+    --rev12: calc(var(--x12) * -1);
+    --rev123: calc(var(--x123) * -1);
+
+    counter-reset: z0 calc(var(--z0)*1000) z12 calc(var(--z12)*1000) z123 calc(var(--z123)*1000);
+  }
+  vec-mv::after{
+    content:"AB = " counter(z0) "e-3 + … + " counter(z12) "e-3 e₁₂ + " counter(z123) "e-3 e₁₂₃";
+    font:.75rem ui-monospace, monospace;
+  }
+}

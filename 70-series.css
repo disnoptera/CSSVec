@@ -1,0 +1,21 @@
+@layer vec.series {
+  vec-series{
+    --a:1; --r:.6; --n:8; --W:18rem;            /* first term, ratio, terms, bar scale */
+    --Sn:   calc(var(--a) * (1 - pow(var(--r), var(--n))) / (1 - var(--r)));  /* r ≠ 1 */
+    --Sinf: calc(var(--a) / (1 - var(--r)));                                   /* |r| < 1 */
+    display:block;
+    counter-reset: Sn calc(var(--Sn)*1000) Sinf calc(var(--Sinf)*1000);
+  }
+  vec-series::before{
+    content:"Geometric series:  Sₙ = a(1 − rⁿ)/(1 − r)    S∞ = a/(1 − r),  |r| < 1";
+    display:block; font:.85rem ui-monospace, monospace; margin-bottom:.5rem;
+  }
+  vec-series > vec-term{                         /* term k has size a·rᵏ */
+    display:block; height:1rem; margin:.15rem 0; background:var(--vec-ink,#223);
+    width:calc(var(--W) * var(--a) * pow(var(--r), var(--i,0)));
+  }
+  vec-series::after{
+    content:"Sₙ ≈ " counter(Sn) "e-3     S∞ ≈ " counter(Sinf) "e-3";
+    display:block; font:.75rem ui-monospace, monospace; margin-top:.4rem;
+  }
+}

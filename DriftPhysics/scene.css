@@ -1,0 +1,31 @@
+vec-drift{
+  --vx:6; --vy:8; --psi:0deg; --m:1000; --mu:.8; --R:20;
+  --tauF:3; --tauL:1; --S:1.2rem;                 /* rem per metre */
+  position:relative; display:block; width:30rem; height:24rem;
+  isolation:isolate; overflow:clip;
+  animation: vec-clock 6s linear infinite;         /* 1 sim second = 1 real second */
+}
+vec-track{
+  position:absolute; left:20%; top:80%;
+  translate: calc(var(--vec-posx) * var(--S)) calc(var(--vec-posy) * var(--S) * -1);
+}
+vec-body{
+  position:absolute; width:1.1rem; height:2.2rem; left:-.55rem; top:-1.1rem;
+  background:var(--vec-ink,#223); border-radius:.3rem; rotate:var(--psi);
+}
+/* generic vector arrow: length = |u|, heading = atan2 in screen space */
+vec-arrow{
+  --ux:0; --uy:0;
+  position:absolute; left:0; top:0; height:2px; transform-origin:0 50%;
+  width:calc(hypot(var(--ux), var(--uy)) * var(--S) * .4);
+  rotate:atan2(calc(var(--uy) * -1), var(--ux));
+}
+vec-arrow[data-v]  { background:crimson;    --ux:var(--vec-vtx); --uy:var(--vec-vty); }
+vec-arrow[data-fwd]{ background:royalblue;  --ux:calc(var(--vec-ut) * var(--vec-fx)); --uy:calc(var(--vec-ut) * var(--vec-fy)); }
+vec-arrow[data-lat]{ background:seagreen;   --ux:calc(var(--vec-wt) * var(--vec-fy) * -1); --uy:calc(var(--vec-wt) * var(--vec-fx)); }
+
+/* browsers without exp()/sqrt()/hypot(): static scene */
+@supports not (width: calc(exp(1) * 1px)) {
+  vec-drift{ animation:none; }
+  vec-track{ translate:none; }
+}

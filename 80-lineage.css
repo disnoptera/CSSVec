@@ -1,0 +1,13 @@
+@layer vec.lineage {
+    vec-lineage{ --k:8rem; position:relative; display:block; height:60rem; width:46rem; }
+    vec-lineage > vec-era{
+      position:absolute;
+      left:calc(var(--col) * 9rem);
+      top: calc((log(2231) - log(1931 - var(--year))) * var(--k));
+      padding:.3rem .5rem; border:1px solid var(--vec-ink,#223); background:#fff;
+      font:.75rem system-ui; width:8rem;
+    }
+    vec-lineage > vec-era::before{ content:attr(data-year) " · "; font-weight:700; }
+    vec-lineage > vec-era[data-main]{ border-width:2px; }                 /* main line */
+    vec-lineage > vec-era[data-goal]{ border-radius:50%; text-align:center; font-weight:700; }
+  }

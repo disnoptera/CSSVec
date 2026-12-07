@@ -1,0 +1,16 @@
+/* browsers without sin()/cos() inside calc(): plain wrapped layout */
+@supports not (width: calc(sin(30deg) * 1px)) {
+  vec-ring, vec-star, vec-curve{
+    display:flex; flex-wrap:wrap; gap:.5rem; width:auto; aspect-ratio:auto;
+  }
+  vec-ring > vec-node, vec-star > vec-node, vec-curve > vec-pt{
+    position:static; translate:none;
+  }
+  vec-ring > vec-node::after, vec-star > vec-node::after,
+  vec-curve > vec-pt::before, vec-curve > vec-pt::after{ display:none; }
+}
+/* browsers with trig but without pow()/hypot() (series, calculus) */
+@supports not (width: calc(pow(2, 2) * 1px)) {
+  vec-series > vec-term{ width:var(--W, 10rem); }   /* equal bars, still readable */
+  vec-series::after{ content:""; }
+}

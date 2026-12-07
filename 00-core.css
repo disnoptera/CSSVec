@@ -1,0 +1,18 @@
+:root{
+    --vec-r: 7rem;        /* circle radius */
+    --vec-node: 2.5rem;   /* node size */
+    --vec-line: 2px;      /* edge thickness */
+    --vec-ink: #223;
+    --vec-fill: #fff;
+    --vec-tau: 360deg;
+  }
+  
+  vec-ring, vec-star, vec-bus, vec-grid, vec-graph, vec-euler { display:block; }
+  
+  vec-node{
+    display:grid; place-items:center;
+    width:var(--vec-node); aspect-ratio:1; box-sizing:border-box;
+    border:var(--vec-line) solid var(--vec-ink);
+    border-radius:50%; background:var(--vec-fill);
+    font:600 .8rem system-ui;
+  }

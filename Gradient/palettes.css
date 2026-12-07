@@ -1,0 +1,39 @@
+/* default palette: cosine  c = 255·(a + b·cos(2π(c·t + d)))  per channel */
+:where(vec-gradient){
+  --pa:.5; --pb:.5; --pc:1; --dr:0; --dg:.33; --db:.67;
+  --vec-c0: rgb(calc(255 * (var(--pa) + var(--pb) * cos((var(--pc) * var(--t0) + var(--dr)) * 360deg))) calc(255 * (var(--pa) + var(--pb) * cos((var(--pc) * var(--t0) + var(--dg)) * 360deg))) calc(255 * (var(--pa) + var(--pb) * cos((var(--pc) * var(--t0) + var(--db)) * 360deg))));
+  --vec-c1: rgb(calc(255 * (var(--pa) + var(--pb) * cos((var(--pc) * var(--t1) + var(--dr)) * 360deg))) calc(255 * (var(--pa) + var(--pb) * cos((var(--pc) * var(--t1) + var(--dg)) * 360deg))) calc(255 * (var(--pa) + var(--pb) * cos((var(--pc) * var(--t1) + var(--db)) * 360deg))));
+  --vec-c2: rgb(calc(255 * (var(--pa) + var(--pb) * cos((var(--pc) * var(--t2) + var(--dr)) * 360deg))) calc(255 * (var(--pa) + var(--pb) * cos((var(--pc) * var(--t2) + var(--dg)) * 360deg))) calc(255 * (var(--pa) + var(--pb) * cos((var(--pc) * var(--t2) + var(--db)) * 360deg))));
+  --vec-c3: rgb(calc(255 * (var(--pa) + var(--pb) * cos((var(--pc) * var(--t3) + var(--dr)) * 360deg))) calc(255 * (var(--pa) + var(--pb) * cos((var(--pc) * var(--t3) + var(--dg)) * 360deg))) calc(255 * (var(--pa) + var(--pb) * cos((var(--pc) * var(--t3) + var(--db)) * 360deg))));
+  --vec-c4: rgb(calc(255 * (var(--pa) + var(--pb) * cos((var(--pc) * var(--t4) + var(--dr)) * 360deg))) calc(255 * (var(--pa) + var(--pb) * cos((var(--pc) * var(--t4) + var(--dg)) * 360deg))) calc(255 * (var(--pa) + var(--pb) * cos((var(--pc) * var(--t4) + var(--db)) * 360deg))));
+  --vec-c5: rgb(calc(255 * (var(--pa) + var(--pb) * cos((var(--pc) * var(--t5) + var(--dr)) * 360deg))) calc(255 * (var(--pa) + var(--pb) * cos((var(--pc) * var(--t5) + var(--dg)) * 360deg))) calc(255 * (var(--pa) + var(--pb) * cos((var(--pc) * var(--t5) + var(--db)) * 360deg))));
+  --vec-c6: rgb(calc(255 * (var(--pa) + var(--pb) * cos((var(--pc) * var(--t6) + var(--dr)) * 360deg))) calc(255 * (var(--pa) + var(--pb) * cos((var(--pc) * var(--t6) + var(--dg)) * 360deg))) calc(255 * (var(--pa) + var(--pb) * cos((var(--pc) * var(--t6) + var(--db)) * 360deg))));
+  --vec-c7: rgb(calc(255 * (var(--pa) + var(--pb) * cos((var(--pc) * var(--t7) + var(--dr)) * 360deg))) calc(255 * (var(--pa) + var(--pb) * cos((var(--pc) * var(--t7) + var(--dg)) * 360deg))) calc(255 * (var(--pa) + var(--pb) * cos((var(--pc) * var(--t7) + var(--db)) * 360deg))));
+  --vec-c8: rgb(calc(255 * (var(--pa) + var(--pb) * cos((var(--pc) * var(--t8) + var(--dr)) * 360deg))) calc(255 * (var(--pa) + var(--pb) * cos((var(--pc) * var(--t8) + var(--dg)) * 360deg))) calc(255 * (var(--pa) + var(--pb) * cos((var(--pc) * var(--t8) + var(--db)) * 360deg))));
+}
+
+/* golden: hue = 360·fract(k/φ), the low-discrepancy hue sequence */
+vec-gradient[palette=golden]{
+  --vec-c0: hsl(calc(360 * mod(0 * .618033988749895, 1)) 80% 55%);
+  --vec-c1: hsl(calc(360 * mod(1 * .618033988749895, 1)) 80% 55%);
+  --vec-c2: hsl(calc(360 * mod(2 * .618033988749895, 1)) 80% 55%);
+  --vec-c3: hsl(calc(360 * mod(3 * .618033988749895, 1)) 80% 55%);
+  --vec-c4: hsl(calc(360 * mod(4 * .618033988749895, 1)) 80% 55%);
+  --vec-c5: hsl(calc(360 * mod(5 * .618033988749895, 1)) 80% 55%);
+  --vec-c6: hsl(calc(360 * mod(6 * .618033988749895, 1)) 80% 55%);
+  --vec-c7: hsl(calc(360 * mod(7 * .618033988749895, 1)) 80% 55%);
+  --vec-c8: hsl(calc(360 * mod(8 * .618033988749895, 1)) 80% 55%);
+}
+
+/* heat: r ramps 0→1 over the first third, g the second, b the last */
+vec-gradient[palette=heat]{
+  --vec-c0: rgb(calc(255 * clamp(0, var(--t0) * 3, 1)) calc(255 * clamp(0, var(--t0) * 3 - 1, 1)) calc(255 * clamp(0, var(--t0) * 3 - 2, 1)));
+  --vec-c1: rgb(calc(255 * clamp(0, var(--t1) * 3, 1)) calc(255 * clamp(0, var(--t1) * 3 - 1, 1)) calc(255 * clamp(0, var(--t1) * 3 - 2, 1)));
+  --vec-c2: rgb(calc(255 * clamp(0, var(--t2) * 3, 1)) calc(255 * clamp(0, var(--t2) * 3 - 1, 1)) calc(255 * clamp(0, var(--t2) * 3 - 2, 1)));
+  --vec-c3: rgb(calc(255 * clamp(0, var(--t3) * 3, 1)) calc(255 * clamp(0, var(--t3) * 3 - 1, 1)) calc(255 * clamp(0, var(--t3) * 3 - 2, 1)));
+  --vec-c4: rgb(calc(255 * clamp(0, var(--t4) * 3, 1)) calc(255 * clamp(0, var(--t4) * 3 - 1, 1)) calc(255 * clamp(0, var(--t4) * 3 - 2, 1)));
+  --vec-c5: rgb(calc(255 * clamp(0, var(--t5) * 3, 1)) calc(255 * clamp(0, var(--t5) * 3 - 1, 1)) calc(255 * clamp(0, var(--t5) * 3 - 2, 1)));
+  --vec-c6: rgb(calc(255 * clamp(0, var(--t6) * 3, 1)) calc(255 * clamp(0, var(--t6) * 3 - 1, 1)) calc(255 * clamp(0, var(--t6) * 3 - 2, 1)));
+  --vec-c7: rgb(calc(255 * clamp(0, var(--t7) * 3, 1)) calc(255 * clamp(0, var(--t7) * 3 - 1, 1)) calc(255 * clamp(0, var(--t7) * 3 - 2, 1)));
+  --vec-c8: rgb(calc(255 * clamp(0, var(--t8) * 3, 1)) calc(255 * clamp(0, var(--t8) * 3 - 1, 1)) calc(255 * clamp(0, var(--t8) * 3 - 2, 1)));
+}

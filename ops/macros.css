@@ -1,0 +1,58 @@
+@layer vec.ops {
+  /* Every vec-* element (or any element with a "vec" attribute) computes the
+     shortcuts from ITS OWN inputs. Set the inputs you use; inputs inherit. */
+  :where(vec-ring, vec-star, vec-bus, vec-grid, vec-graph, vec-node, vec-edge,
+         vec-curve, vec-pt, vec-series, vec-term, vec-euler, vec-mv, vec-era, [vec]){
+
+    /* ---- vector / GA ---- inputs: --ax --ay --bx --by */
+    --vec-dot:   calc(var(--ax) * var(--bx) + var(--ay) * var(--by));
+    --vec-wedge: calc(var(--ax) * var(--by) - var(--ay) * var(--bx));
+    --vec-angle: atan2(var(--vec-wedge), var(--vec-dot));
+
+    /* inputs: --x --y */
+    --vec-len:   hypot(var(--x), var(--y));
+    /* inputs: --x1 --y1 --x2 --y2 */
+    --vec-dist:  hypot(var(--x2) - var(--x1), var(--y2) - var(--y1));
+    /* inputs: --dx --dy */
+    --vec-heading: atan2(var(--dy), var(--dx));
+    /* inputs: --a --b --t   (numbers) */
+    --vec-lerp:  calc(var(--a) + (var(--b) - var(--a)) * var(--t));
+    /* inputs: --r --a   (--a is an angle) */
+    --vec-polx:  calc(var(--r) * sin(var(--a)));
+    --vec-poly:  calc(var(--r) * cos(var(--a)));
+    /* inputs: --x --y --a   (--a is an angle) */
+    --vec-rotx:  calc(var(--x) * cos(var(--a)) - var(--y) * sin(var(--a)));
+    --vec-roty:  calc(var(--x) * sin(var(--a)) + var(--y) * cos(var(--a)));
+    /* inputs: --ax --ay --bx --by --cx --cy */
+    --vec-tri:   calc(.5 * ((var(--bx) - var(--ax)) * (var(--cy) - var(--ay))
+                          - (var(--by) - var(--ay)) * (var(--cx) - var(--ax))));
+
+    /* ---- calculus ---- h in radians, plain number */
+    /* inputs: --fp --fm --h */
+    --vec-diff:  calc((var(--fp) - var(--fm)) / (2 * var(--h)));
+    /* inputs: --fp --f0 --fm --h */
+    --vec-diff2: calc((var(--fp) - 2 * var(--f0) + var(--fm)) / (var(--h) * var(--h)));
+    /* inputs: --dx --dy --ddx --ddy */
+    --vec-curv:  calc((var(--dx) * var(--ddy) - var(--dy) * var(--ddx))
+                      / pow(hypot(var(--dx), var(--dy)), 3));
+    /* inputs: --x --y --dx --dy --dt */
+    --vec-green: calc(.5 * (var(--x) * var(--dy) - var(--y) * var(--dx)) * var(--dt));
+
+    /* ---- series ---- inputs: --a (first term) --r (ratio) --k (index) --n (count) */
+    --vec-term:  calc(var(--a) * pow(var(--r), var(--k, 0)));
+    --vec-gsum:  calc(var(--a) * (1 - pow(var(--r), var(--n))) / (1 - var(--r)));  /* r ≠ 1 */
+    --vec-ginf:  calc(var(--a) / (1 - var(--r)));                                   /* |r| < 1 */
+
+    /* ---- topology ---- inputs: --r (radius) --i (index) --n (count) */
+    --vec-ringx: calc(var(--r) * sin(var(--i, 0) * 360deg / var(--n)));
+    --vec-ringy: calc(var(--r) * -1 * cos(var(--i, 0) * 360deg / var(--n)));
+    --vec-chord: calc(2 * var(--r) * sin(180deg / var(--n)));
+    /* inputs: --n */
+    --vec-kn:    calc(var(--n) * (var(--n) - 1) / 2);
+    /* inputs: --cols --rows */
+    --vec-gridE: calc(var(--rows) * (var(--cols) - 1) + var(--cols) * (var(--rows) - 1));
+    /* inputs: --V --E --F */
+    --vec-euler: calc(var(--V) - var(--E) + var(--F));
+    --vec-genus: calc((2 - var(--vec-euler)) / 2);
+  }
+}

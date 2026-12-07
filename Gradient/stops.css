@@ -1,0 +1,18 @@
+/* position of stop k:
+   p = t^γ·(1 − gold − smooth)  +  φ⁻⁸⁽¹⁻ᵗ⁾·gold  +  t²(3 − 2t)·smooth
+   γ = 1 linear, γ > 1 ease-in, γ < 1 ease-out; gold = 1 spaces stops by the golden ratio */
+   :where(vec-gradient){
+    --gamma:1; --gold:0; --smooth:0;
+    --wt: calc(1 - var(--gold) - var(--smooth));
+    --t0:0; --t1:.125; --t2:.25; --t3:.375; --t4:.5; --t5:.625; --t6:.75; --t7:.875; --t8:1;
+  
+    --vec-p0: calc(100% * (pow(var(--t0), var(--gamma)) * var(--wt) + pow(.618033988749895, 8 * (1 - var(--t0))) * var(--gold) + var(--t0) * var(--t0) * (3 - 2 * var(--t0)) * var(--smooth)));
+    --vec-p1: calc(100% * (pow(var(--t1), var(--gamma)) * var(--wt) + pow(.618033988749895, 8 * (1 - var(--t1))) * var(--gold) + var(--t1) * var(--t1) * (3 - 2 * var(--t1)) * var(--smooth)));
+    --vec-p2: calc(100% * (pow(var(--t2), var(--gamma)) * var(--wt) + pow(.618033988749895, 8 * (1 - var(--t2))) * var(--gold) + var(--t2) * var(--t2) * (3 - 2 * var(--t2)) * var(--smooth)));
+    --vec-p3: calc(100% * (pow(var(--t3), var(--gamma)) * var(--wt) + pow(.618033988749895, 8 * (1 - var(--t3))) * var(--gold) + var(--t3) * var(--t3) * (3 - 2 * var(--t3)) * var(--smooth)));
+    --vec-p4: calc(100% * (pow(var(--t4), var(--gamma)) * var(--wt) + pow(.618033988749895, 8 * (1 - var(--t4))) * var(--gold) + var(--t4) * var(--t4) * (3 - 2 * var(--t4)) * var(--smooth)));
+    --vec-p5: calc(100% * (pow(var(--t5), var(--gamma)) * var(--wt) + pow(.618033988749895, 8 * (1 - var(--t5))) * var(--gold) + var(--t5) * var(--t5) * (3 - 2 * var(--t5)) * var(--smooth)));
+    --vec-p6: calc(100% * (pow(var(--t6), var(--gamma)) * var(--wt) + pow(.618033988749895, 8 * (1 - var(--t6))) * var(--gold) + var(--t6) * var(--t6) * (3 - 2 * var(--t6)) * var(--smooth)));
+    --vec-p7: calc(100% * (pow(var(--t7), var(--gamma)) * var(--wt) + pow(.618033988749895, 8 * (1 - var(--t7))) * var(--gold) + var(--t7) * var(--t7) * (3 - 2 * var(--t7)) * var(--smooth)));
+    --vec-p8: calc(100% * (pow(var(--t8), var(--gamma)) * var(--wt) + pow(.618033988749895, 8 * (1 - var(--t8))) * var(--gold) + var(--t8) * var(--t8) * (3 - 2 * var(--t8)) * var(--smooth)));
+  }

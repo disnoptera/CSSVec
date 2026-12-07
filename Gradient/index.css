@@ -1,0 +1,4 @@
+@layer vec.gradient;
+@import "stops.css"    layer(vec.gradient);
+@import "palettes.css" layer(vec.gradient);
+@import "gradient.css" layer(vec.gradient);

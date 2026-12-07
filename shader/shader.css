@@ -1,0 +1,78 @@
+@layer vec.shader {
+    vec-canvas{
+      --cols:32; --rows:20; --px:.9rem;
+      display:grid; grid-template-columns:repeat(var(--cols), var(--px));
+      width:max-content; line-height:0;
+    }
+    vec-px{
+      width:var(--px); aspect-ratio:1;
+      --u: calc((mod(var(--idx) - 1, var(--cols)) + .5) / var(--cols));                     /* 0…1 */
+      --v: calc((round(down, (var(--idx) - 1) / var(--cols), 1) + .5) / var(--rows));       /* 0…1 */
+    }
+  
+    /* 1. gradient */
+    vec-canvas[shader=gradient] > vec-px{
+      background: rgb(calc(255 * var(--u)) calc(255 * var(--v)) calc(255 * (1 - var(--u))));
+    }
+  
+    /* 2. plasma: sum of sines through a cosine palette */
+    vec-canvas[shader=plasma] > vec-px{
+      --p: calc((sin(var(--u) * 10) + sin(var(--v) * 10) + sin((var(--u) + var(--v)) * 10)
+               + sin(hypot(var(--u) - .5, var(--v) - .5) * 20)) / 4);
+      background: rgb(calc(255 * (.5 + .5 * sin(var(--p) * 3.14159265)))
+                      calc(255 * (.5 + .5 * sin(var(--p) * 3.14159265 + 2.094)))
+                      calc(255 * (.5 + .5 * sin(var(--p) * 3.14159265 + 4.189))));
+    }
+  
+    /* 3. checker */
+    vec-canvas[shader=checker] > vec-px{
+      --k: calc(mod(round(down, var(--u) * 8, 1) + round(down, var(--v) * 8, 1), 2));
+      background: rgb(calc(255 * var(--k)) calc(255 * var(--k)) calc(255 * var(--k)));
+    }
+  
+    /* 4. golden hue sequence: hue = 360·fract(i/φ) */
+    vec-canvas[shader=golden] > vec-px{
+      background: hsl(calc(360 * mod(var(--idx) * var(--vec-phi-inv), 1)) 80% 55%);
+    }
+  
+    /* 5. Mandelbrot: z → z² + c, unrolled 8 times, sticky "still bounded" mask */
+    vec-canvas[shader=mandel] > vec-px{
+      --cx: calc(var(--u) * 3.2 - 2.2);  --cy: calc(var(--v) * 2.4 - 1.2);
+      --x1: var(--cx); --y1: var(--cy); --a1: 1;
+      --x2: clamp(-4, calc(var(--x1)*var(--x1) - var(--y1)*var(--y1) + var(--cx)), 4);
+      --y2: clamp(-4, calc(2*var(--x1)*var(--y1) + var(--cy)), 4);
+      --a2: calc(var(--a1) * clamp(0, calc((4 - var(--x2)*var(--x2) - var(--y2)*var(--y2)) * 1000), 1));
+      --x3: clamp(-4, calc(var(--x2)*var(--x2) - var(--y2)*var(--y2) + var(--cx)), 4);
+      --y3: clamp(-4, calc(2*var(--x2)*var(--y2) + var(--cy)), 4);
+      --a3: calc(var(--a2) * clamp(0, calc((4 - var(--x3)*var(--x3) - var(--y3)*var(--y3)) * 1000), 1));
+      --x4: clamp(-4, calc(var(--x3)*var(--x3) - var(--y3)*var(--y3) + var(--cx)), 4);
+      --y4: clamp(-4, calc(2*var(--x3)*var(--y3) + var(--cy)), 4);
+      --a4: calc(var(--a3) * clamp(0, calc((4 - var(--x4)*var(--x4) - var(--y4)*var(--y4)) * 1000), 1));
+      --x5: clamp(-4, calc(var(--x4)*var(--x4) - var(--y4)*var(--y4) + var(--cx)), 4);
+      --y5: clamp(-4, calc(2*var(--x4)*var(--y4) + var(--cy)), 4);
+      --a5: calc(var(--a4) * clamp(0, calc((4 - var(--x5)*var(--x5) - var(--y5)*var(--y5)) * 1000), 1));
+      --x6: clamp(-4, calc(var(--x5)*var(--x5) - var(--y5)*var(--y5) + var(--cx)), 4);
+      --y6: clamp(-4, calc(2*var(--x5)*var(--y5) + var(--cy)), 4);
+      --a6: calc(var(--a5) * clamp(0, calc((4 - var(--x6)*var(--x6) - var(--y6)*var(--y6)) * 1000), 1));
+      --x7: clamp(-4, calc(var(--x6)*var(--x6) - var(--y6)*var(--y6) + var(--cx)), 4);
+      --y7: clamp(-4, calc(2*var(--x6)*var(--y6) + var(--cy)), 4);
+      --a7: calc(var(--a6) * clamp(0, calc((4 - var(--x7)*var(--x7) - var(--y7)*var(--y7)) * 1000), 1));
+      --x8: clamp(-4, calc(var(--x7)*var(--x7) - var(--y7)*var(--y7) + var(--cx)), 4);
+      --y8: clamp(-4, calc(2*var(--x7)*var(--y7) + var(--cy)), 4);
+      --a8: calc(var(--a7) * clamp(0, calc((4 - var(--x8)*var(--x8) - var(--y8)*var(--y8)) * 1000), 1));
+  
+      --m:  calc((var(--a1)+var(--a2)+var(--a3)+var(--a4)+var(--a5)+var(--a6)+var(--a7)+var(--a8)) / 8);
+      --in: calc(1 - var(--a8));                 /* never escaped → black */
+      background: rgb(calc(255 * var(--in) * (.5 + .5 * cos(var(--m) * 360deg)))
+                      calc(255 * var(--in) * (.5 + .5 * cos((var(--m) + .33) * 360deg)))
+                      calc(255 * var(--in) * (.5 + .5 * cos((var(--m) + .67) * 360deg))));
+    }
+    /* Julia set: same block, but --cx/--cy become constants (e.g. -.8, .156)
+       and --x1/--y1 become the pixel coordinates (u·3 − 1.5, v·2 − 1). */
+  }
+  
+  /* no mod()/round()/sqrt(): show a plain gradient instead of cells */
+  @supports not (width: calc(mod(5, 2) * 1px)) {
+    vec-canvas{ display:block; width:28.8rem; height:18rem; background:linear-gradient(135deg, #f55, #55f); }
+    vec-px{ display:none; }
+  }

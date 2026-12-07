@@ -1,0 +1,62 @@
+/* ===== calculus + geometric-algebra shortcuts =====
+   Needs CSS @function (recent Chromium). */
+
+/* --- 2D geometric algebra: ab = a·b + a∧b --- */
+@function --dot(--ax, --ay, --bx, --by)   { result: calc(var(--ax)*var(--bx) + var(--ay)*var(--by)); }
+@function --wedge(--ax, --ay, --bx, --by) { result: calc(var(--ax)*var(--by) - var(--ay)*var(--bx)); }
+@function --angle(--ax, --ay, --bx, --by) returns <angle> {
+  result: atan2(--wedge(var(--ax), var(--ay), var(--bx), var(--by)),
+                --dot(var(--ax), var(--ay), var(--bx), var(--by)));
+}
+/* rotor: rotate (x,y) by angle a */
+@function --rotx(--x, --y, --a <angle>) { result: calc(var(--x)*cos(var(--a)) - var(--y)*sin(var(--a))); }
+@function --roty(--x, --y, --a <angle>) { result: calc(var(--x)*sin(var(--a)) + var(--y)*cos(var(--a))); }
+
+/* --- define a curve once as x(t), y(t); here a Lissajous --- */
+@function --lx(--t <angle>) { result: sin(calc(3 * var(--t))); }
+@function --ly(--t <angle>) { result: sin(calc(2 * var(--t))); }
+
+/* --- calculus on the sampled curve --- */
+vec-curve[calculus]{ counter-reset: L 0 A 0; }
+vec-curve[calculus] > vec-pt{
+  --hn: .5;                                  /* step in degrees */
+  --h:  calc(var(--hn) * 1deg);
+  --dt: calc(var(--hn) * pi / 180);          /* step in radians */
+  --Dt: calc(var(--dt-sample, 10) * pi / 180);/* sampling step in radians */
+
+  --x:  --lx(var(--t));
+  --y:  --ly(var(--t));
+
+  /* first derivatives */
+  --dx: calc((--lx(calc(var(--t) + var(--h))) - --lx(calc(var(--t) - var(--h)))) / (2 * var(--dt)));
+  --dy: calc((--ly(calc(var(--t) + var(--h))) - --ly(calc(var(--t) - var(--h)))) / (2 * var(--dt)));
+  /* second derivatives */
+  --ddx: calc((--lx(calc(var(--t) + var(--h))) - 2*var(--x) + --lx(calc(var(--t) - var(--h)))) / (var(--dt) * var(--dt)));
+  --ddy: calc((--ly(calc(var(--t) + var(--h))) - 2*var(--y) + --ly(calc(var(--t) - var(--h)))) / (var(--dt) * var(--dt)));
+
+  --speed: hypot(var(--dx), var(--dy));
+  --tangent: atan2(calc(var(--dy) * -1), var(--dx));       /* screen heading */
+  --kappa: calc((var(--dx)*var(--ddy) - var(--dy)*var(--ddx)) / pow(var(--speed), 3));
+
+  /* integrals as milli-unit counters */
+  counter-increment: L calc(var(--speed) * var(--Dt) * 1000)
+                     A calc(.5 * --wedge(var(--x), var(--y), var(--dx), var(--dy)) * var(--Dt) * 1000);
+}
+
+/* tangent vector drawn from each point, length proportional to speed */
+vec-curve[calculus] > vec-pt::after{
+  content:""; position:absolute; left:50%; top:50%;
+  width:calc(var(--speed) * var(--S) * .15); height:1px;
+  background:crimson; transform-origin:0 50%; rotate:var(--tangent);
+}
+/* normal vector */
+vec-curve[calculus] > vec-pt::before{
+  content:""; position:absolute; left:50%; top:50%;
+  width:calc(var(--speed) * var(--S) * .1); height:1px;
+  background:royalblue; transform-origin:0 50%; rotate:calc(var(--tangent) + 90deg);
+}
+/* readout (values are in thousandths) */
+vec-curve[calculus]::after{
+  content:"L ≈ " counter(L) "e-3   A ≈ " counter(A) "e-3";
+  position:absolute; bottom:-1.5rem; font:.75rem ui-monospace, monospace;
+}

@@ -1,0 +1,40 @@
+/* raw values, registered so they can never be unset */
+@property --vec-phi          { syntax:'<number>'; inherits:true; initial-value:1.618033988749895; }
+@property --vec-phi-inv      { syntax:'<number>'; inherits:true; initial-value:0.618033988749895; }
+@property --vec-phi-sq       { syntax:'<number>'; inherits:true; initial-value:2.618033988749895; }
+@property --vec-sqrt5        { syntax:'<number>'; inherits:true; initial-value:2.23606797749979; }
+@property --vec-golden-angle { syntax:'<angle>';  inherits:true; initial-value:137.50776405003785deg; }
+@property --vec-pi           { syntax:'<angle>';  inherits:true; initial-value:3.1415926535897932384626433832795028841971693993751058209749445923078164062862089986280348253421170679; }
+
+
+/* derived check: φ = (1 + √5)/2  →  calc((1 + sqrt(5)) / 2) */
+
+/* index source: native where supported, else set style="--idx:n" yourself */
+@supports (width: calc(sibling-index() * 1px)) {
+  vec-seed, vec-px, vec-term{ --idx: sibling-index(); }
+}
+
+/* layout: raw golden section */
+vec-golden{ display:grid; grid-template-columns:1.618033988749895fr 1fr; }   /* a : b = φ : 1 */
+[vec-golden-rect]{ aspect-ratio:1.618033988749895; }
+[vec-scale]{ font-size:calc(1rem * pow(var(--vec-phi), var(--step, 0))); }     /* type scale φⁿ */
+
+/* Fibonacci by Binet: Fₙ ≈ round(φⁿ/√5) */
+[vec-fib]{ --vec-fib: round(nearest, calc(pow(var(--vec-phi), var(--n)) / var(--vec-sqrt5)), 1); }
+
+/* phyllotaxis: angle = i·137.508°, radius = c·√i */
+vec-seeds{ --c:.55rem; position:relative; display:block; width:30rem; aspect-ratio:1; }
+vec-seeds > vec-seed{
+  --a:  calc(var(--idx) * var(--vec-golden-angle));
+  --rr: calc(var(--c) * sqrt(var(--idx)));
+  position:absolute; left:50%; top:50%; width:.6rem; aspect-ratio:1; border-radius:50%;
+  translate: calc(-50% + var(--rr) * sin(var(--a))) calc(-50% - var(--rr) * cos(var(--a)));
+  background: hsl(calc(360 * mod(var(--idx) * var(--vec-phi-inv), 1)) 80% 55%);  /* hue = fract(i/φ) */
+}
+/* golden spiral: r grows by φ every quarter turn (6 steps of 15°) */
+vec-seeds[type=spiral] > vec-seed{
+  --a:  calc(var(--idx) * 15deg);
+  --rr: calc(var(--c) * pow(var(--vec-phi), var(--idx) / 6));
+}
+
+/* golden-section layout helpers */

@@ -1,0 +1,97 @@
+/* ---------- RING ----------
+   position of node i:  (x, y) = r·(sin θ, −cos θ),  θ = i·360°/n
+   edges:               E = n                                       */
+   vec-ring, vec-star{
+    --n: 6;
+    position:relative; isolation:isolate;
+    width:calc(2*var(--vec-r) + var(--vec-node)); aspect-ratio:1;
+  }
+  vec-ring > vec-node, vec-star > vec-node:not(:first-child){
+    --a: calc(var(--i, 0) * var(--vec-tau) / var(--n));
+    position:absolute; left:50%; top:50%;
+    translate: calc(-50% + var(--vec-r) * sin(var(--a)))
+               calc(-50% - var(--vec-r) * cos(var(--a)));
+  }
+  vec-ring{ counter-reset: V var(--n) E var(--n); }
+  /* chord to next node: length = 2r·sin(π/n), heading = θ + 180°/n */
+  vec-ring > vec-node::after{
+    content:""; position:absolute; left:50%; top:calc(50% - var(--vec-line)/2);
+    width:calc(2 * var(--vec-r) * sin(180deg / var(--n)));
+    height:var(--vec-line); background:var(--vec-ink);
+    transform-origin:0 50%; rotate:calc(var(--a) + 180deg / var(--n));
+    z-index:-1;
+  }
+  
+  /* ---------- STAR ----------
+     first child = hub, other children get --i = 0…n−1 (n = leaves)
+     edges: E = n                                                   */
+  vec-star{ counter-reset: V calc(var(--n) + 1) E var(--n); }
+  vec-star > vec-node:first-child{
+    position:absolute; left:50%; top:50%; translate:-50% -50%;
+  }
+  vec-star > vec-node:not(:first-child)::after{
+    content:""; position:absolute; left:50%; top:calc(50% - var(--vec-line)/2);
+    width:var(--vec-r); height:var(--vec-line); background:var(--vec-ink);
+    transform-origin:0 50%; rotate:calc(var(--a) + 90deg);   /* toward hub */
+    z-index:-1;
+  }
+  
+  /* ---------- BUS ----------  E = n − 1 */
+  vec-bus{
+    --n: 5;
+    display:flex; gap:2rem; width:max-content; padding:1rem 0;
+    background:linear-gradient(var(--vec-ink),var(--vec-ink)) center / 100% var(--vec-line) no-repeat;
+    counter-reset: V var(--n) E calc(var(--n) - 1);
+  }
+  
+  /* ---------- LATTICE / GRID ----------
+     V = c·r      E = r(c−1) + c(r−1)                               */
+  vec-grid{
+    --cols: 4; --rows: 3; --gap: calc(var(--vec-node) * .8);
+    display:grid; grid-template-columns:repeat(var(--cols), var(--vec-node));
+    gap:var(--gap); width:max-content; overflow:clip; isolation:isolate;
+    counter-reset: V calc(var(--cols)*var(--rows))
+                   E calc(var(--rows)*(var(--cols) - 1) + var(--cols)*(var(--rows) - 1));
+  }
+  vec-grid > vec-node{ position:relative; }
+  vec-grid > vec-node::after, vec-grid > vec-node::before{
+    content:""; position:absolute; background:var(--vec-ink); z-index:-1;
+  }
+  vec-grid > vec-node::after{ left:100%; top:calc(50% - var(--vec-line)/2); width:var(--gap); height:var(--vec-line); }
+  vec-grid > vec-node::before{ top:100%; left:calc(50% - var(--vec-line)/2); height:var(--gap); width:var(--vec-line); }
+  /* edges past the last row/column are clipped by overflow:clip */
+  
+  /* ---------- GENERIC GRAPH EDGE ----------
+     length = hypot(dx, dy)      heading = atan2(dy, dx)
+     put inside a position:relative <vec-graph>; coords need units    */
+  vec-graph{ position:relative; isolation:isolate; --n: 4; }
+  vec-edge{
+    --dx: calc(var(--x2) - var(--x1));
+    --dy: calc(var(--y2) - var(--y1));
+    position:absolute; left:var(--x1); top:var(--y1);
+    width:hypot(var(--dx), var(--dy)); height:var(--vec-line);
+    background:var(--vec-ink); transform-origin:0 50%;
+    rotate:atan2(var(--dy), var(--dx)); z-index:-1;
+  }
+  vec-graph > vec-node{ position:absolute; translate:-50% -50%; left:var(--x); top:var(--y); }
+  vec-graph[kind=complete]{ counter-reset: V var(--n) E calc(var(--n)*(var(--n) - 1)/2); } /* K_n */
+  vec-graph[kind=tree]    { counter-reset: V var(--n) E calc(var(--n) - 1); }
+  
+  /* ---------- EULER CHARACTERISTIC ----------
+     χ = V − E + F      genus g = (2 − χ)/2  (orientable)            */
+  vec-euler{
+    --V:0; --E:0; --F:0;
+    --chi: calc(var(--V) - var(--E) + var(--F));
+    --g:   calc((2 - var(--chi)) / 2);
+    counter-reset: V var(--V) E var(--E) F var(--F) chi var(--chi) g var(--g);
+    font:1rem ui-monospace, monospace;
+  }
+  vec-euler::after{
+    content:"χ = V − E + F = " counter(V) " − " counter(E) " + " counter(F) " = " counter(chi) "   (g = " counter(g) ")";
+  }
+  vec-euler[surface=sphere]{ --V:8;  --E:12; --F:6;  }   /* cube: χ=2  */
+  vec-euler[surface=torus] { --V:16; --E:32; --F:16; }   /* χ=0        */
+  vec-euler[surface=double-torus]{ --V:20; --E:42; --F:18; } /* χ=−2   */
+  
+  /* readouts for any shape: <vec-count></vec-count> inside the shape */
+  vec-count::after{ content:"V=" counter(V) "  E=" counter(E); font:.75rem ui-monospace,monospace; }
