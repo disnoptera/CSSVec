@@ -10,8 +10,15 @@
 @import "80-lineage.css";
 @import "ops/macros.css";
 @import "ops/fallback.css";
-/* @import "ops/sugar-function.css";   optional */
+@import "ops/sugar-function.css";
 @import "drift/ops.css";
 @import "drift/scene.css";
 @import "shader/shader.css";
 @import "gradient/index.css";
+@import "90-defaults.css";
+@import "95-fill.css";
+@import "96-shape.css";
+@import "97-plane.css";
+@import "98-topology3d.css";
+@import "9a-cover.css";
+@import "9b-chain.css";

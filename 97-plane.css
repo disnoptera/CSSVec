@@ -1,0 +1,58 @@
+@property --vec-ang{ syntax:'<angle>'; inherits:true; initial-value:0deg; }
+@keyframes vec-sweep{ from{ --vec-ang:0deg; } to{ --vec-ang:360deg; } }
+
+/* inputs: --a0x --a0y (vector a), --b0x --b0y (vector b), in any units */
+vec-plane{
+  --U:4rem; --span:3; --thick:.03; --period:8s;
+  --hue-pos:210; --hue-neg:355; --ink:#0003;
+  --col-a:#e24b4a; --col-b:#378add; --col-d:#639922;
+  --a0x:1; --a0y:0; --b0x:.5; --b0y:.866;
+  --ax:var(--a0x); --ay:var(--a0y); --bx:var(--b0x); --by:var(--b0y);
+  --w:calc(var(--ax) * var(--by) - var(--ay) * var(--bx));
+  --d:calc(var(--ax) * var(--bx) + var(--ay) * var(--by));
+  display:block; position:relative;
+  width:calc(var(--U) * var(--span)); height:calc(var(--U) * var(--span));
+  margin:0 0 2.5rem;
+  background:linear-gradient(var(--ink),var(--ink)) center/100% 1px no-repeat, linear-gradient(var(--ink),var(--ink)) center/1px 100% no-repeat;
+  border:1px solid var(--ink); border-radius:12px;
+  counter-reset:w calc(var(--w) * 1000) d calc(var(--d) * 1000);
+}
+vec-plane::after{
+  content:"a∧b = " counter(w) "e-3    a·b = " counter(d) "e-3";
+  position:absolute; left:0; bottom:-1.7rem; font:12px ui-monospace, monospace; white-space:nowrap;
+}
+
+/* a∧b as the signed area of the parallelogram, calc and matrix only */
+vec-area{
+  position:absolute; left:50%; top:calc(50% - var(--U)); width:var(--U); height:var(--U);
+  transform-origin:0 100%;
+  transform:matrix(var(--ax), calc(var(--ay) * -1), calc(var(--bx) * -1), var(--by), 0, 0);
+  background:hsl(calc(var(--hue-pos) + (var(--hue-neg) - var(--hue-pos)) * (1 - clamp(0, var(--w) * 1000, 1))) 70% 60% / .55);
+  outline:1px solid var(--ink);
+}
+
+/* a vector drawn as a thin sheared box, calc and matrix only; thickness grows with length */
+vec-ray{
+  --rx:0; --ry:0; --rt:var(--thick);
+  position:absolute; left:50%; top:50%; width:var(--U); height:var(--U);
+  transform-origin:0 0;
+  transform:matrix(var(--rx), calc(var(--ry) * -1), calc(var(--ry) * var(--rt)), calc(var(--rx) * var(--rt)), 0, 0);
+}
+vec-ray[data-a]  { --rx:var(--ax); --ry:var(--ay); background:var(--col-a); }
+vec-ray[data-b]  { --rx:var(--bx); --ry:var(--by); background:var(--col-b); }
+vec-ray[data-dot]{ --rx:calc(var(--d) * var(--ax)); --ry:calc(var(--d) * var(--ay)); --rt:.12; background:var(--col-d); opacity:.6; }
+
+/* optional rotation: needs trig and @property; without them the vectors just stay put */
+@supports (width:calc(cos(1deg) * 1px)) {
+  vec-plane[sweep]{
+    --bx:calc(var(--b0x) * cos(var(--vec-ang)) - var(--b0y) * sin(var(--vec-ang)));
+    --by:calc(var(--b0x) * sin(var(--vec-ang)) + var(--b0y) * cos(var(--vec-ang)));
+    animation:vec-sweep var(--period) linear infinite;
+  }
+  vec-plane[sweep=a]{
+    --bx:var(--b0x); --by:var(--b0y);
+    --ax:calc(var(--a0x) * cos(var(--vec-ang)) - var(--a0y) * sin(var(--vec-ang)));
+    --ay:calc(var(--a0x) * sin(var(--vec-ang)) + var(--a0y) * cos(var(--vec-ang)));
+  }
+}
+@media (prefers-reduced-motion:reduce){ vec-plane[sweep]{ animation:none; } }

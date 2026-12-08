@@ -1,0 +1,95 @@
+@keyframes vec-slide{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+
+/* a layer is a Catmull-Rom spline through control heights c0…c8 (each −1…1).
+   Default: 4 controls repeat, so the profile is periodic and slides seamlessly. */
+vec-fill{
+  --amp:7%; --base:38%; --step:12%;
+  --c0:0; --c1:1; --c2:0; --c3:-1;
+  --c4:var(--c0); --c5:var(--c1); --c6:var(--c2); --c7:var(--c3); --c8:var(--c0);
+  --cm:var(--c7); --cn:var(--c1);
+  --hue:195; --dhue:8; --lit:72%; --dlit:15%;
+  --speed:9s; --sky:#d6f1fb;
+  display:block; position:relative; height:15rem; overflow:hidden; border-radius:12px;
+  background:var(--sky);
+}
+
+vec-fill > :nth-child(1){ --k:0; --g:1;                --wl:200%; }
+vec-fill > :nth-child(2){ --k:1; --g:.618033988749895; --wl:300%; }
+vec-fill > :nth-child(3){ --k:2; --g:.381966011250105; --wl:400%; }
+vec-fill > :nth-child(4){ --k:3; --g:.23606797749979;  --wl:250%; }
+vec-fill > :nth-child(5){ --k:4; --g:.145898033750315; --wl:350%; }
+vec-fill > :nth-child(6){ --k:5; --g:.09016994374947;  --wl:200%; }
+
+vec-layer{
+  position:absolute; top:0; left:0; height:100%; width:var(--wl);
+  --b:  calc(var(--base) + var(--k) * var(--step));
+  --A:  calc(var(--amp) * var(--g));
+  --hm: calc(var(--b) + var(--A) * var(--cm));
+  --h0: calc(var(--b) + var(--A) * var(--c0));
+  --h1: calc(var(--b) + var(--A) * var(--c1));
+  --h2: calc(var(--b) + var(--A) * var(--c2));
+  --h3: calc(var(--b) + var(--A) * var(--c3));
+  --h4: calc(var(--b) + var(--A) * var(--c4));
+  --h5: calc(var(--b) + var(--A) * var(--c5));
+  --h6: calc(var(--b) + var(--A) * var(--c6));
+  --h7: calc(var(--b) + var(--A) * var(--c7));
+  --h8: calc(var(--b) + var(--A) * var(--c8));
+  --hn: calc(var(--b) + var(--A) * var(--cn));
+  background:hsl(calc(var(--hue) + var(--k) * var(--dhue)) 74% calc(var(--lit) - var(--k) * var(--dlit)));
+  animation-name:vec-slide; animation-timing-function:linear; animation-iteration-count:infinite;
+  animation-duration:calc(var(--speed) / (1 + var(--k) * .5));
+  animation-delay:calc(var(--k) * -1.7s);
+  --poly: polygon(0% 100%,
+    0% var(--h0),
+    3.125% calc(var(--h0) * .8672 - var(--hm) * .0703 + var(--h1) * .2266 - var(--h2) * .0234),
+    6.25% calc(var(--h0) * .5625 + var(--h1) * .5625 - var(--hm) * .0625 - var(--h2) * .0625),
+    9.375% calc(var(--h0) * .2266 + var(--h1) * .8672 - var(--hm) * .0234 - var(--h2) * .0703),
+    12.5% var(--h1),
+    15.625% calc(var(--h1) * .8672 - var(--h0) * .0703 + var(--h2) * .2266 - var(--h3) * .0234),
+    18.75% calc(var(--h1) * .5625 + var(--h2) * .5625 - var(--h0) * .0625 - var(--h3) * .0625),
+    21.875% calc(var(--h1) * .2266 + var(--h2) * .8672 - var(--h0) * .0234 - var(--h3) * .0703),
+    25% var(--h2),
+    28.125% calc(var(--h2) * .8672 - var(--h1) * .0703 + var(--h3) * .2266 - var(--h4) * .0234),
+    31.25% calc(var(--h2) * .5625 + var(--h3) * .5625 - var(--h1) * .0625 - var(--h4) * .0625),
+    34.375% calc(var(--h2) * .2266 + var(--h3) * .8672 - var(--h1) * .0234 - var(--h4) * .0703),
+    37.5% var(--h3),
+    40.625% calc(var(--h3) * .8672 - var(--h2) * .0703 + var(--h4) * .2266 - var(--h5) * .0234),
+    43.75% calc(var(--h3) * .5625 + var(--h4) * .5625 - var(--h2) * .0625 - var(--h5) * .0625),
+    46.875% calc(var(--h3) * .2266 + var(--h4) * .8672 - var(--h2) * .0234 - var(--h5) * .0703),
+    50% var(--h4),
+    53.125% calc(var(--h4) * .8672 - var(--h3) * .0703 + var(--h5) * .2266 - var(--h6) * .0234),
+    56.25% calc(var(--h4) * .5625 + var(--h5) * .5625 - var(--h3) * .0625 - var(--h6) * .0625),
+    59.375% calc(var(--h4) * .2266 + var(--h5) * .8672 - var(--h3) * .0234 - var(--h6) * .0703),
+    62.5% var(--h5),
+    65.625% calc(var(--h5) * .8672 - var(--h4) * .0703 + var(--h6) * .2266 - var(--h7) * .0234),
+    68.75% calc(var(--h5) * .5625 + var(--h6) * .5625 - var(--h4) * .0625 - var(--h7) * .0625),
+    71.875% calc(var(--h5) * .2266 + var(--h6) * .8672 - var(--h4) * .0234 - var(--h7) * .0703),
+    75% var(--h6),
+    78.125% calc(var(--h6) * .8672 - var(--h5) * .0703 + var(--h7) * .2266 - var(--h8) * .0234),
+    81.25% calc(var(--h6) * .5625 + var(--h7) * .5625 - var(--h5) * .0625 - var(--h8) * .0625),
+    84.375% calc(var(--h6) * .2266 + var(--h7) * .8672 - var(--h5) * .0234 - var(--h8) * .0703),
+    87.5% var(--h7),
+    90.625% calc(var(--h7) * .8672 - var(--h6) * .0703 + var(--h8) * .2266 - var(--hn) * .0234),
+    93.75% calc(var(--h7) * .5625 + var(--h8) * .5625 - var(--h6) * .0625 - var(--hn) * .0625),
+    96.875% calc(var(--h7) * .2266 + var(--h8) * .8672 - var(--h6) * .0234 - var(--hn) * .0703),
+    100% var(--h8),
+    100% 100%);
+  -webkit-clip-path:var(--poly);
+  clip-path:var(--poly);
+}
+
+/* presets = control numbers + colors only */
+vec-fill[type=choppy]{ --c0:0;  --c1:1;  --c2:.35; --c3:-.9; --amp:6%; --speed:6s; }
+vec-fill[type=sunset]{ --hue:340; --dhue:-18; --lit:70%; --dlit:12%; --sky:#ffe3c7; --speed:12s; }
+vec-fill[type=dune]  { --c0:-1; --c1:-.3; --c2:.4; --c3:1; --hue:34; --dhue:-4; --lit:78%; --dlit:10%; --amp:8%; --step:14%; --speed:18s; --sky:#fbe9c6; }
+vec-fill[type=ridge] { --c0:-1; --c1:.2; --c2:1; --c3:-.4; --hue:222; --dhue:4; --lit:80%; --dlit:13%; --amp:14%; --base:30%; --step:16%; --speed:40s; --sky:#e7edf7; }
+
+/* static profile: nine independent control values, no sliding */
+vec-fill[type=skyline]{
+  --c0:-.2; --c1:.6; --c2:-.5; --c3:1; --c4:.2; --c5:.8; --c6:-.7; --c7:.3; --c8:-.2;
+  --cm:var(--c0); --cn:var(--c8);
+  --hue:250; --dhue:6; --lit:62%; --dlit:12%; --amp:16%; --base:34%; --step:14%; --sky:#f0e9ff;
+}
+vec-fill[type=skyline] > vec-layer{ --wl:100%; animation:none; }
+
+@media (prefers-reduced-motion:reduce){ vec-layer{ animation:none; } }

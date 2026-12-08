@@ -1,0 +1,375 @@
+@keyframes vec-tumble{
+  from{ transform:rotateX(var(--tilt)) rotateY(0deg); }
+  to  { transform:rotateX(var(--tilt)) rotateY(360deg); }
+}
+
+vec-homology, vec-platonic{ display:block; margin:.5rem 0 1rem; font:14px ui-monospace, monospace; }
+vec-homology::before, vec-platonic::before{ display:block; font-weight:bold; }
+
+/* algebraic topology: Betti numbers over the rationals; χ = b0 − b1 + b2 − b3 */
+vec-homology{
+  --b0:1; --b1:0; --b2:0; --b3:0; --g:0;
+  --chi:calc(var(--b0) - var(--b1) + var(--b2) - var(--b3));
+  counter-reset:b0 var(--b0) b1 var(--b1) b2 var(--b2) b3 var(--b3) chi var(--chi);
+}
+vec-homology::after{
+  content:"Betti numbers (b₀, b₁, b₂, b₃) = (" counter(b0) ", " counter(b1) ", " counter(b2) ", " counter(b3) ")    χ = b₀ − b₁ + b₂ − b₃ = " counter(chi);
+  display:block;
+}
+vec-homology[type=disk]::before            { content:"disk, contractible"; }
+vec-homology[type=sphere]                  { --b2:1; }
+vec-homology[type=sphere]::before          { content:"2-sphere S², π₁ trivial"; }
+vec-homology[type=torus]                   { --b1:2; --b2:1; }
+vec-homology[type=torus]::before           { content:"torus T², π₁ = ℤ × ℤ"; }
+vec-homology[type=double-torus]            { --b1:4; --b2:1; }
+vec-homology[type=double-torus]::before    { content:"genus-2 surface, b₁ = 2g"; }
+vec-homology[type=genus-3]                 { --g:3; --b1:calc(2 * var(--g)); --b2:1; }
+vec-homology[type=genus-3]::before         { content:"genus-3 surface, b₁ = 2g with g = 3"; }
+vec-homology[type=mobius]                  { --b1:1; }
+vec-homology[type=mobius]::before          { content:"Möbius band, π₁ = ℤ"; }
+vec-homology[type=projective-plane]::before{ content:"projective plane RP², π₁ = ℤ/2"; }
+vec-homology[type=klein]                   { --b1:1; }
+vec-homology[type=klein]::before           { content:"Klein bottle, non-orientable"; }
+vec-homology[type=sphere3]                 { --b3:1; }
+vec-homology[type=sphere3]::before         { content:"3-sphere S³, π₁ trivial"; }
+vec-homology[type=torus3]                  { --b1:3; --b2:3; --b3:1; }
+vec-homology[type=torus3]::before          { content:"3-torus T³, π₁ = ℤ³"; }
+vec-homology[type=solid-torus]             { --b1:1; }
+vec-homology[type=solid-torus]::before     { content:"solid torus, π₁ = ℤ"; }
+vec-homology[type=rp3]                     { --b3:1; }
+vec-homology[type=rp3]::before             { content:"real projective 3-space RP³, π₁ = ℤ/2"; }
+
+/* Platonic solids from the Schläfli symbol {p,q}; needs D > 0 */
+vec-platonic{
+  --p:3; --q:3;
+  --D:calc(4 - (var(--p) - 2) * (var(--q) - 2));
+  --V:calc(4 * var(--p) / var(--D));
+  --E:calc(2 * var(--p) * var(--q) / var(--D));
+  --F:calc(4 * var(--q) / var(--D));
+  --chi:calc(var(--V) - var(--E) + var(--F));
+  counter-reset:p var(--p) q var(--q) V var(--V) E var(--E) F var(--F) chi var(--chi);
+}
+vec-platonic::after{
+  content:"Schläfli {" counter(p) "," counter(q) "}    V = " counter(V) "   E = " counter(E) "   F = " counter(F) "    χ = V − E + F = " counter(chi);
+  display:block;
+}
+vec-platonic[type=tetrahedron]{ --p:3; --q:3; }
+vec-platonic[type=tetrahedron]::before { content:"tetrahedron"; }
+vec-platonic[type=cube]{ --p:4; --q:3; }
+vec-platonic[type=cube]::before        { content:"cube"; }
+vec-platonic[type=octahedron]{ --p:3; --q:4; }
+vec-platonic[type=octahedron]::before  { content:"octahedron"; }
+vec-platonic[type=dodecahedron]{ --p:5; --q:3; }
+vec-platonic[type=dodecahedron]::before{ content:"dodecahedron"; }
+vec-platonic[type=icosahedron]{ --p:3; --q:5; }
+vec-platonic[type=icosahedron]::before { content:"icosahedron"; }
+
+/* 3D scenes */
+vec-stage{ display:flex; align-items:center; justify-content:center; height:14rem; perspective:44rem; }
+
+vec-cube{
+  --s:6rem; --tilt:-25deg;
+  position:relative; width:var(--s); height:var(--s);
+  transform-style:preserve-3d; animation:vec-tumble 14s linear infinite;
+}
+vec-cube > *{
+  position:absolute; top:0; left:0; width:100%; height:100%; box-sizing:border-box;
+  border:2px solid #223; background:rgba(74,144,217,.18);
+}
+vec-cube > :nth-child(1){ transform:translateZ(calc(var(--s) / 2)); }
+vec-cube > :nth-child(2){ transform:rotateY(90deg) translateZ(calc(var(--s) / 2)); }
+vec-cube > :nth-child(3){ transform:rotateY(180deg) translateZ(calc(var(--s) / 2)); }
+vec-cube > :nth-child(4){ transform:rotateY(-90deg) translateZ(calc(var(--s) / 2)); }
+vec-cube > :nth-child(5){ transform:rotateX(90deg) translateZ(calc(var(--s) / 2)); }
+vec-cube > :nth-child(6){ transform:rotateX(-90deg) translateZ(calc(var(--s) / 2)); }
+
+/* torus as 12 meridian circles around the vertical axis */
+vec-torus3d{
+  --R:4.5rem; --r:1.8rem; --tilt:-55deg;
+  position:relative; width:0; height:0;
+  transform-style:preserve-3d; animation:vec-tumble 14s linear infinite;
+}
+vec-torus3d > *{
+  --phi:calc(var(--i) * 30deg);
+  position:absolute; left:calc(var(--r) * -1); top:calc(var(--r) * -1);
+  width:calc(var(--r) * 2); height:calc(var(--r) * 2); box-sizing:border-box;
+  border:2px solid #223; border-radius:50%;
+  transform:rotateY(var(--phi)) translateX(var(--R));
+}
+vec-torus3d > :nth-child(1){ --i:0; }
+vec-torus3d > :nth-child(2){ --i:1; }
+vec-torus3d > :nth-child(3){ --i:2; }
+vec-torus3d > :nth-child(4){ --i:3; }
+vec-torus3d > :nth-child(5){ --i:4; }
+vec-torus3d > :nth-child(6){ --i:5; }
+vec-torus3d > :nth-child(7){ --i:6; }
+vec-torus3d > :nth-child(8){ --i:7; }
+vec-torus3d > :nth-child(9){ --i:8; }
+vec-torus3d > :nth-child(10){ --i:9; }
+vec-torus3d > :nth-child(11){ --i:10; }
+vec-torus3d > :nth-child(12){ --i:11; }
+
+/* ===== band surfaces: annulus with --tw half-twists, built from 16 planks =====
+   plank i = rotateZ(i*360/N) · translateX(R) · rotateY(i*tw*180/N) */
+@keyframes vec-band-turn{
+  from{ transform:perspective(900px) rotateX(62deg) rotateZ(0deg); }
+  to{   transform:perspective(900px) rotateX(62deg) rotateZ(360deg); }
+}
+vec-band{
+  --R:6rem; --W:2.6rem; --N:16; --tw:1; --speed:16s; --front:#378add; --back:#e24b4a;
+  --L:calc(var(--R) * 6.9115 / var(--N));
+  --odd:calc(sin(var(--tw) * 90deg) * sin(var(--tw) * 90deg));
+  display:block; position:relative; overflow:hidden; width:20rem; height:17rem; margin:0 0 2rem;
+  border:1px solid #0003; border-radius:12px;
+  counter-reset:tw var(--tw) bd calc(2 - var(--odd)) or calc(1 - var(--odd));
+}
+vec-band[surface=annulus]{ --tw:0; --odd:0; }
+vec-band[surface=mobius]{  --tw:1; --odd:1; }
+vec-band[surface=twisted]{ --tw:2; --odd:0; }
+vec-band[surface=triple]{  --tw:3; --odd:1; }
+vec-band > vec-ring{
+  position:absolute; left:50%; top:calc(50% - 1rem); width:0; height:0;
+  transform-style:preserve-3d; transform:perspective(900px) rotateX(62deg);
+  animation:vec-band-turn var(--speed) linear infinite;
+}
+vec-ring > vec-seg{
+  --i:0; position:absolute; left:calc(var(--W) / -2); top:calc(var(--L) / -2);
+  width:var(--W); height:var(--L); transform-style:preserve-3d;
+  transform:rotateZ(calc(var(--i) * 360deg / var(--N))) translateX(var(--R))
+            rotateY(calc(var(--i) * var(--tw) * 180deg / var(--N)));
+}
+vec-seg::before, vec-seg::after{
+  content:""; position:absolute; inset:0; box-shadow:inset 0 0 0 1px #0002;
+  -webkit-backface-visibility:hidden; backface-visibility:hidden;
+}
+vec-seg::before{ background:var(--front); }
+vec-seg::after{  background:var(--back); transform:rotateY(180deg); }
+vec-band::after{
+  content:"half-twists " counter(tw) "   boundary circles " counter(bd) "   orientable (1 = yes) " counter(or) "   χ = 0";
+  position:absolute; left:.8rem; bottom:.6rem; font:12px ui-monospace, monospace; color:#333;
+}
+
+/* ===== child numbering: --i for children 1-48 of any vec-ring ===== */
+vec-ring > :nth-child(1){--i:0}   vec-ring > :nth-child(2){--i:1}   vec-ring > :nth-child(3){--i:2}   vec-ring > :nth-child(4){--i:3}
+vec-ring > :nth-child(5){--i:4}   vec-ring > :nth-child(6){--i:5}   vec-ring > :nth-child(7){--i:6}   vec-ring > :nth-child(8){--i:7}
+vec-ring > :nth-child(9){--i:8}   vec-ring > :nth-child(10){--i:9}  vec-ring > :nth-child(11){--i:10} vec-ring > :nth-child(12){--i:11}
+vec-ring > :nth-child(13){--i:12} vec-ring > :nth-child(14){--i:13} vec-ring > :nth-child(15){--i:14} vec-ring > :nth-child(16){--i:15}
+vec-ring > :nth-child(17){--i:16} vec-ring > :nth-child(18){--i:17} vec-ring > :nth-child(19){--i:18} vec-ring > :nth-child(20){--i:19}
+vec-ring > :nth-child(21){--i:20} vec-ring > :nth-child(22){--i:21} vec-ring > :nth-child(23){--i:22} vec-ring > :nth-child(24){--i:23}
+vec-ring > :nth-child(25){--i:24} vec-ring > :nth-child(26){--i:25} vec-ring > :nth-child(27){--i:26} vec-ring > :nth-child(28){--i:27}
+vec-ring > :nth-child(29){--i:28} vec-ring > :nth-child(30){--i:29} vec-ring > :nth-child(31){--i:30} vec-ring > :nth-child(32){--i:31}
+vec-ring > :nth-child(33){--i:32} vec-ring > :nth-child(34){--i:33} vec-ring > :nth-child(35){--i:34} vec-ring > :nth-child(36){--i:35}
+vec-ring > :nth-child(37){--i:36} vec-ring > :nth-child(38){--i:37} vec-ring > :nth-child(39){--i:38} vec-ring > :nth-child(40){--i:39}
+vec-ring > :nth-child(41){--i:40} vec-ring > :nth-child(42){--i:41} vec-ring > :nth-child(43){--i:42} vec-ring > :nth-child(44){--i:43}
+vec-ring > :nth-child(45){--i:44} vec-ring > :nth-child(46){--i:45} vec-ring > :nth-child(47){--i:46} vec-ring > :nth-child(48){--i:47}
+
+/* ===== tube knot: (p,q) torus knot as a chain of shaded balls that face the camera.
+   P(t) = ((R + r cos qt) cos pt, (R + r cos qt) sin pt, r sin qt)
+   inputs: --tube ball radius, --tilt camera tilt (0deg = looking straight down the axis),
+           --sat colour saturation 0..1 (0 = grey), --bg background. ===== */
+@property --vec-spin{ syntax:"<angle>"; inherits:true; initial-value:0deg; }
+@keyframes vec-knot-spin{ from{ --vec-spin:0deg; } to{ --vec-spin:360deg; } }
+vec-knot{
+  --R:70; --r:34; --p:2; --q:3; --N:48; --tube:15; --speed:16s; --tilt:62deg; --sat:1;
+  display:block; position:relative; overflow:hidden; width:20rem; height:17rem; margin:0 0 2rem;
+  border:1px solid #0003; border-radius:12px; background:var(--bg, transparent);
+}
+vec-knot::before{
+  content:""; position:absolute; left:22%; right:22%; bottom:2.6rem; height:1.6rem; border-radius:50%;
+  background:radial-gradient(closest-side, #0004, #0000);
+}
+vec-knot[knot=trefoil]{     --p:2; --q:3; }
+vec-knot[knot=cinquefoil]{  --p:2; --q:5; }
+vec-knot > vec-ring{
+  --ya:calc(-.6 * cos(var(--tilt)) + .66 * sin(var(--tilt)));
+  --lz:calc(.6 * sin(var(--tilt)) + .66 * cos(var(--tilt)));
+  --lx:calc(-.45 * cos(var(--vec-spin, 25deg)) + var(--ya) * sin(var(--vec-spin, 25deg)));
+  --ly:calc(.45 * sin(var(--vec-spin, 25deg)) + var(--ya) * cos(var(--vec-spin, 25deg)));
+  position:absolute; left:50%; top:calc(50% - 1rem); width:0; height:0;
+  transform-style:preserve-3d;
+  transform:perspective(600px) rotateX(var(--tilt)) rotateZ(var(--vec-spin, 25deg));
+  animation:vec-knot-spin var(--speed) linear infinite;
+}
+vec-ring > vec-bead{
+  --i:0;
+  --h:calc(30 + var(--i) / var(--N) * 250);
+  --t:calc(var(--i) * 360deg / var(--N));
+  --u:calc(var(--p) * var(--t));
+  --v:calc(var(--q) * var(--t));
+  --rho:calc(var(--R) + var(--r) * cos(var(--v)));
+  --X:calc(var(--rho) * cos(var(--u)));
+  --Y:calc(var(--rho) * sin(var(--u)));
+  --Z:calc(var(--r) * sin(var(--v)));
+  --S:var(--vec-spin, 25deg);
+  --zv:calc((var(--X) * sin(var(--S)) + var(--Y) * cos(var(--S))) * sin(var(--tilt)) + var(--Z) * cos(var(--tilt)));
+  position:absolute; border-radius:50%;
+  left:calc(var(--tube) * -1px); top:calc(var(--tube) * -1px);
+  width:calc(var(--tube) * 2px); height:calc(var(--tube) * 2px);
+  background:radial-gradient(circle at 35% 30%, hsl(var(--h), calc(80% * var(--sat)), 94%) 0, hsl(var(--h), calc(60% * var(--sat)), 68%) 38%, hsl(var(--h), calc(55% * var(--sat)), 34%) 100%);
+  transform:translate3d(calc(var(--X) * 1px), calc(var(--Y) * 1px), calc(var(--Z) * 1px))
+            rotateZ(calc(-1 * var(--S))) rotateX(calc(-1 * var(--tilt)));
+}
+vec-knot > vec-ring > vec-lobe{
+  --rot:0deg; --L0:0;
+  position:absolute; left:0; top:0; width:0; height:0;
+  transform-style:preserve-3d; transform:rotateZ(var(--rot));
+}
+vec-ring > vec-lobe:nth-child(1){ --rot:0deg;   --L0:0; }
+vec-ring > vec-lobe:nth-child(2){ --rot:240deg; --L0:16; }
+vec-ring > vec-lobe:nth-child(3){ --rot:480deg; --L0:32; }
+vec-lobe > vec-bead{
+  --k:0;
+  --h:calc(30 + (var(--L0) + var(--k)) / 48 * 250);
+  --S:calc(var(--rot) + var(--vec-spin, 25deg));
+  --zv:calc((var(--x) * sin(var(--S)) + var(--y) * cos(var(--S))) * sin(var(--tilt)) + var(--z) * cos(var(--tilt)));
+  position:absolute; border-radius:50%;
+  left:calc(var(--tube) * -1px); top:calc(var(--tube) * -1px);
+  width:calc(var(--tube) * 2px); height:calc(var(--tube) * 2px);
+  background:radial-gradient(circle at 35% 30%, hsl(var(--h), calc(80% * var(--sat)), 94%) 0, hsl(var(--h), calc(60% * var(--sat)), 68%) 38%, hsl(var(--h), calc(55% * var(--sat)), 34%) 100%);
+  transform:translate3d(calc(var(--x) * 1px), calc(var(--y) * 1px), calc(var(--z) * 1px))
+            rotateZ(calc(-1 * (var(--rot) + var(--vec-spin, 25deg)))) rotateX(calc(-1 * var(--tilt)));
+}
+vec-ring > vec-bead::after, vec-lobe > vec-bead::after{
+  content:""; position:absolute; inset:0; border-radius:50%; background:#10002a;
+  opacity:clamp(0, calc(.3 - var(--zv) / 300), .6);
+}
+vec-lobe > :nth-child(1){  --k:0;  --x:104;    --y:0;      --z:0; }
+vec-lobe > :nth-child(2){  --k:1;  --x:97.96;  --y:26.25;  --z:13.01; }
+vec-lobe > :nth-child(3){  --k:2;  --x:81.44;  --y:47.02;  --z:24.04; }
+vec-lobe > :nth-child(4){  --k:3;  --x:58.7;   --y:58.7;   --z:31.41; }
+vec-lobe > :nth-child(5){  --k:4;  --x:35;     --y:60.62;  --z:34; }
+vec-lobe > :nth-child(6){  --k:5;  --x:14.75;  --y:55.05;  --z:31.41; }
+vec-lobe > :nth-child(7){  --k:6;  --x:0;      --y:45.96;  --z:24.04; }
+vec-lobe > :nth-child(8){  --k:7;  --x:-9.99;  --y:37.27;  --z:13.01; }
+vec-lobe > :nth-child(9){  --k:8;  --x:-18;    --y:31.18;  --z:0; }
+vec-lobe > :nth-child(10){ --k:9;  --x:-27.29; --y:27.29;  --z:-13.01; }
+vec-lobe > :nth-child(11){ --k:10; --x:-39.8;  --y:22.98;  --z:-24.04; }
+vec-lobe > :nth-child(12){ --k:11; --x:-55.05; --y:14.75;  --z:-31.41; }
+vec-lobe > :nth-child(13){ --k:12; --x:-70;    --y:0;      --z:-34; }
+vec-lobe > :nth-child(14){ --k:13; --x:-80.18; --y:-21.48; --z:-31.41; }
+vec-lobe > :nth-child(15){ --k:14; --x:-81.44; --y:-47.02; --z:-24.04; }
+vec-lobe > :nth-child(16){ --k:15; --x:-71.71; --y:-71.71; --z:-13.01; }
+
+/* ===== knot theory: invariants of T(p,q), p and q coprime, all calc()
+   crossings = min(p(q-1), q(p-1)); genus = unknotting number = (p-1)(q-1)/2; braid index = min(p,q); pi_1 = <x,y | x^p = y^q> ===== */
+vec-knot{
+  --cr:min(var(--p) * (var(--q) - 1), var(--q) * (var(--p) - 1));
+  --g:calc((var(--p) - 1) * (var(--q) - 1) / 2);
+  --br:min(var(--p), var(--q));
+  counter-reset:cr var(--cr) g var(--g) br var(--br) p var(--p) q var(--q);
+}
+vec-knot::after{
+  content:"T(" counter(p) "," counter(q) ")   crossings " counter(cr) "   genus = unknotting number " counter(g)
+          "   braid index " counter(br) "\A π₁ = ⟨x, y | x^" counter(p) " = y^" counter(q) "⟩";
+  white-space:pre; position:absolute; left:.8rem; bottom:.6rem; font:12px/1.5 ui-monospace, monospace; color:currentColor;
+}
+
+/* ===== connected knot surface, computed (modern browsers): vec-seg planks directly inside vec-ring.
+   plank i = matrix3d [ W | T | n | P ]:  T = unit tangent, n = e_r (torus surface normal), W = T x n, P = point on the curve.
+   3 crossed fins per plank (own face, ::before at 60deg, ::after at 120deg about T) = a star cross-section.
+   Needs sin/cos, hypot(), abs(), @property. ===== */
+vec-knot > vec-ring > vec-seg{
+  --i:0;
+  --h:calc(30 + var(--i) / var(--N) * 250);
+  --t:calc(var(--i) * 360deg / var(--N));
+  --u:calc(var(--p) * var(--t));
+  --v:calc(var(--q) * var(--t));
+  --rho:calc(var(--R) + var(--r) * cos(var(--v)));
+  --Tx:calc(-1 * var(--r) * var(--q) * sin(var(--v)) * cos(var(--u)) - var(--rho) * var(--p) * sin(var(--u)));
+  --Ty:calc(-1 * var(--r) * var(--q) * sin(var(--v)) * sin(var(--u)) + var(--rho) * var(--p) * cos(var(--u)));
+  --Tz:calc(var(--r) * var(--q) * cos(var(--v)));
+  --Tn:hypot(var(--Tx), var(--Ty), var(--Tz));
+  --tx:calc(var(--Tx) / var(--Tn));
+  --ty:calc(var(--Ty) / var(--Tn));
+  --tz:calc(var(--Tz) / var(--Tn));
+  --ex:calc(cos(var(--v)) * cos(var(--u)));
+  --ey:calc(cos(var(--v)) * sin(var(--u)));
+  --ez:sin(var(--v));
+  --wx:calc(var(--ty) * var(--ez) - var(--tz) * var(--ey));
+  --wy:calc(var(--tz) * var(--ex) - var(--tx) * var(--ez));
+  --wz:calc(var(--tx) * var(--ey) - var(--ty) * var(--ex));
+  --d0:calc(var(--ex) * var(--lx) + var(--ey) * var(--ly) + var(--ez) * var(--lz));
+  --dw:calc(var(--wx) * var(--lx) + var(--wy) * var(--ly) + var(--wz) * var(--lz));
+  position:absolute; transform-style:preserve-3d;
+  width:calc(var(--tube) * 2px);
+  height:calc(var(--Tn) * 6.2832 / var(--N) * 1px);
+  left:calc(var(--tube) * -1px);
+  top:calc(var(--Tn) * 6.2832 / var(--N) * -.5px);
+  background:hsl(var(--h), calc(60% * var(--sat)), calc(26% + 62% * abs(var(--d0))));
+  transform:matrix3d(var(--wx), var(--wy), var(--wz), 0,
+                     var(--tx), var(--ty), var(--tz), 0,
+                     var(--ex), var(--ey), var(--ez), 0,
+                     calc(var(--rho) * cos(var(--u))), calc(var(--rho) * sin(var(--u))), calc(var(--r) * sin(var(--v))), 1);
+}
+vec-knot > vec-ring > vec-seg::before,
+vec-knot > vec-ring > vec-seg::after{
+  content:""; position:absolute; inset:0;
+  -webkit-backface-visibility:visible; backface-visibility:visible;
+}
+vec-knot > vec-ring > vec-seg::before{
+  transform:rotateY(60deg);
+  background:hsl(var(--h), calc(60% * var(--sat)), calc(26% + 62% * abs(.5 * var(--d0) + .866 * var(--dw))));
+}
+vec-knot > vec-ring > vec-seg::after{
+  transform:rotateY(120deg);
+  background:hsl(var(--h), calc(60% * var(--sat)), calc(26% + 62% * abs(-.5 * var(--d0) + .866 * var(--dw))));
+}
+
+/* ===== connected trefoil, cross-browser: planks (vec-seg inside vec-lobe) with stored 4x4 matrices.
+   no trig / hypot / abs / @property. plank = matrix3d [ W | T | e | P ]  (P = the lobe's --x --y --z).
+   3 crossed fins (own face, ::before 60deg, ::after 120deg). Fixed light in the knot's own frame:
+   lightness = 26% + 62% * (normal . light)^2. Add the attribute  turn  to vec-ring to spin it
+   about the vertical axis on screen (works without @property). ===== */
+@keyframes vec-knot-turn{
+  from{ transform:perspective(600px) rotateY(0deg)   rotateX(var(--tilt)); }
+  to{   transform:perspective(600px) rotateY(360deg) rotateX(var(--tilt)); }
+}
+vec-knot > vec-ring[turn]{ animation:vec-knot-turn var(--speed) linear infinite; }
+vec-lobe > vec-seg{
+  --k:0; --L:20;
+  --h:calc(30 + (var(--L0) + var(--k)) / 48 * 250);
+  --d0:calc(var(--ex) * -.4 + var(--ey) * -.5 + var(--ez) * .77);
+  --dw:calc(var(--wx) * -.4 + var(--wy) * -.5 + var(--wz) * .77);
+  --p6:calc(.5 * var(--d0) + .866 * var(--dw));
+  --p12:calc(-.5 * var(--d0) + .866 * var(--dw));
+  position:absolute; transform-style:preserve-3d;
+  width:calc(var(--tube) * 2px); height:calc(var(--L) * 1px);
+  left:calc(var(--tube) * -1px); top:calc(var(--L) * -.5px);
+  background:hsl(var(--h), calc(60% * var(--sat)), calc(26% + 62% * var(--d0) * var(--d0)));
+  box-shadow:inset 0 0 0 1px #0003;
+  transform:matrix3d(var(--wx), var(--wy), var(--wz), 0,
+                     var(--tx), var(--ty), var(--tz), 0,
+                     var(--ex), var(--ey), var(--ez), 0,
+                     var(--x), var(--y), var(--z), 1);
+}
+vec-lobe > vec-seg::before, vec-lobe > vec-seg::after{
+  content:""; position:absolute; inset:0; box-shadow:inset 0 0 0 1px #0003;
+  -webkit-backface-visibility:visible; backface-visibility:visible;
+}
+vec-lobe > vec-seg::before{ transform:rotateY(60deg);  background:hsl(var(--h), calc(60% * var(--sat)), calc(26% + 62% * var(--p6) * var(--p6))); }
+vec-lobe > vec-seg::after{  transform:rotateY(120deg); background:hsl(var(--h), calc(60% * var(--sat)), calc(26% + 62% * var(--p12) * var(--p12))); }
+
+/* stored axes per plank k: length --L, tangent t, surface normal e, width w */
+vec-lobe > :nth-child(1){  --L:30.33; --tx:0;      --ty:.8978;  --tz:.4403;  --ex:1;      --ey:0;      --ez:0;      --wx:0;      --wy:.4403;  --wz:-.8978; }
+vec-lobe > :nth-child(2){  --L:29.72; --tx:-.3973; --ty:.8184;  --tz:.4151;  --ex:.8924;  --ey:.2391;  --ez:.3827;  --wx:.214;   --wy:.5225;  --wz:-.8254; }
+vec-lobe > :nth-child(3){  --L:28.01; --tx:-.7315; --ty:.5927;  --tz:.3371;  --ex:.6124;  --ey:.3536;  --ez:.7071;  --wx:.3;     --wy:.7237;  --wz:-.6216; }
+vec-lobe > :nth-child(4){  --L:25.51; --tx:-.9445; --ty:.2605;  --tz:.2003;  --ex:.2706;  --ey:.2706;  --ez:.9239;  --wx:.1865;  --wy:.9268;  --wz:-.3261; }
+vec-lobe > :nth-child(5){  --L:22.67; --tx:-.9944; --ty:-.1059; --tz:0;      --ex:0;      --ey:0;      --ez:1;      --wx:-.1059; --wy:.9944;  --wz:0; }
+vec-lobe > :nth-child(6){  --L:20.02; --tx:-.8792; --ty:-.4022; --tz:-.2552; --ex:-.0991; --ey:-.3696; --ez:.9239;  --wx:-.4659; --wy:.8376;  --wz:.2852; }
+vec-lobe > :nth-child(7){  --L:17.97; --tx:-.6694; --ty:-.5253; --tz:-.5253; --ex:0;      --ey:-.7071; --ez:.7071;  --wx:-.7428; --wy:.4734;  --wz:.4734; }
+vec-lobe > :nth-child(8){  --L:16.74; --tx:-.5038; --ty:-.4509; --tz:-.7367; --ex:.2391;  --ey:-.8924; --ez:.3827;  --wx:-.83;   --wy:.0166;  --wz:.5574; }
+vec-lobe > :nth-child(9){  --L:16.34; --tx:-.4994; --ty:-.2883; --tz:-.817;  --ex:.5;     --ey:-.866;  --ez:0;      --wx:-.7075; --wy:-.4085; --wz:.5767; }
+vec-lobe > :nth-child(10){ --L:16.74; --tx:-.6424; --ty:-.2109; --tz:-.7367; --ex:.6533;  --ey:-.6533; --ez:-.3827; --wx:-.4006; --wy:-.7271; --wz:.5574; }
+vec-lobe > :nth-child(11){ --L:17.97; --tx:-.7896; --ty:-.3171; --tz:-.5253; --ex:.6124;  --ey:-.3536; --ez:-.7071; --wx:.0385;  --wy:-.88;   --wz:.4734; }
+vec-lobe > :nth-child(12){ --L:20.02; --tx:-.788;  --ty:-.5603; --tz:-.2552; --ex:.3696;  --ey:-.0991; --ez:-.9239; --wx:.4924;  --wy:-.8223; --wz:.2852; }
+vec-lobe > :nth-child(13){ --L:22.67; --tx:-.5889; --ty:-.8082; --tz:0;      --ex:0;      --ey:0;      --ez:-1;     --wx:.8082;  --wy:-.5889; --wz:0; }
+vec-lobe > :nth-child(14){ --L:25.51; --tx:-.2466; --ty:-.9482; --tz:.2003;  --ex:-.3696; --ey:-.0991; --ez:-.9239; --wx:.8959;  --wy:-.3019; --wz:-.3261; }
+vec-lobe > :nth-child(15){ --L:28.01; --tx:.1476;  --ty:-.9298; --tz:.3371;  --ex:-.6124; --ey:-.3536; --ez:-.7071; --wx:.7767;  --wy:-.102;  --wz:-.6216; }
+vec-lobe > :nth-child(16){ --L:29.72; --tx:.5101;  --ty:-.7533; --tz:.4151;  --ex:-.6533; --ey:-.6533; --ez:-.3827; --wx:.5594;  --wy:-.0759; --wz:-.8254; }
+
+@media (prefers-reduced-motion:reduce){
+  vec-cube, vec-torus3d{ animation:none; }
+  vec-band > vec-ring{ animation:none; transform:perspective(900px) rotateX(62deg) rotateZ(25deg); }
+  vec-knot > vec-ring{ animation:none; --vec-spin:25deg; }
+  vec-knot > vec-ring[turn]{ animation:none; }
+}

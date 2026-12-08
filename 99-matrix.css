@@ -1,0 +1,92 @@
+/* any 2D affine transform, as a 3x3 matrix [[m11 m12 m13],[m21 m22 m23],[0 0 1]].
+   m13 and m23 are the translation in px. Nested vec-apply elements multiply their matrices. */
+   vec-apply{
+    --m11:1; --m12:0; --m13:0; --m21:0; --m22:1; --m23:0;
+    position:absolute; left:0; top:0; display:block; transform-origin:0 0;
+    transform:matrix(var(--m11), var(--m21), var(--m12), var(--m22), var(--m13), var(--m23));
+  }
+  
+  /* a matrix product calculator: inputs a11…a23 (matrix A) and b11…b23 (matrix B), both default to identity */
+  vec-matmul{
+    --a11:1; --a12:0; --a13:0; --a21:0; --a22:1; --a23:0;
+    --b11:1; --b12:0; --b13:0; --b21:0; --b22:1; --b23:0;
+  
+    --c11:calc(var(--a11) * var(--b11) + var(--a12) * var(--b21));
+    --c12:calc(var(--a11) * var(--b12) + var(--a12) * var(--b22));
+    --c13:calc(var(--a11) * var(--b13) + var(--a12) * var(--b23) + var(--a13));
+    --c21:calc(var(--a21) * var(--b11) + var(--a22) * var(--b21));
+    --c22:calc(var(--a21) * var(--b12) + var(--a22) * var(--b22));
+    --c23:calc(var(--a21) * var(--b13) + var(--a22) * var(--b23) + var(--a23));
+  
+    --dA:calc(var(--a11) * var(--a22) - var(--a12) * var(--a21));
+    --dB:calc(var(--b11) * var(--b22) - var(--b12) * var(--b21));
+    --dC:calc(var(--c11) * var(--c22) - var(--c12) * var(--c21));
+  
+    --i11:calc(var(--c22) / var(--dC));
+    --i12:calc(var(--c12) * -1 / var(--dC));
+    --i21:calc(var(--c21) * -1 / var(--dC));
+    --i22:calc(var(--c11) / var(--dC));
+    --i13:calc(-1 * (var(--i11) * var(--c13) + var(--i12) * var(--c23)));
+    --i23:calc(-1 * (var(--i21) * var(--c13) + var(--i22) * var(--c23)));
+  
+    position:relative; display:block; width:16rem; height:16rem; margin:0 0 2.5rem;
+    border:1px solid #0003; border-radius:12px;
+    background:linear-gradient(#0002,#0002) 25% 0/1px 100% no-repeat, linear-gradient(#0002,#0002) 0 25%/100% 1px no-repeat;
+    counter-reset:dA calc(var(--dA) * 1000) dB calc(var(--dB) * 1000) dC calc(var(--dC) * 1000);
+  }
+  vec-matmul::after{
+    content:"det A = " counter(dA) "e-3   det B = " counter(dB) "e-3   det(AB) = " counter(dC) "e-3";
+    position:absolute; left:0; bottom:-1.7rem; font:12px ui-monospace, monospace; white-space:nowrap;
+  }
+  
+  vec-matmul > vec-glyph{
+    position:absolute; left:25%; top:25%; transform-origin:0 0;
+    font:700 3rem/1 system-ui, sans-serif;
+  }
+  vec-matmul > vec-glyph[data-src]{ color:#999; }
+  vec-matmul > vec-glyph[data-path]{
+    color:#378add; opacity:.6;
+    transform:matrix(var(--a11), var(--a21), var(--a12), var(--a22), var(--a13), var(--a23))
+              matrix(var(--b11), var(--b21), var(--b12), var(--b22), var(--b13), var(--b23));
+  }
+  vec-matmul > vec-glyph[data-calc]{
+    color:#e24b4a; opacity:.6;
+    transform:matrix(var(--c11), var(--c21), var(--c12), var(--c22), var(--c13), var(--c23));
+  }
+  vec-matmul > vec-glyph[data-inv]{
+    color:#639922; opacity:.6;
+    transform:matrix(var(--c11), var(--c21), var(--c12), var(--c22), var(--c13), var(--c23))
+              matrix(var(--i11), var(--i21), var(--i12), var(--i22), var(--i13), var(--i23));
+  }
+
+  /* universal cover: row j is the deck matrix [[s^j 0 j*e*(1+s)/2],[0 1 j*h],[0 0 1]]
+   s=1 translations (torus, skewed by e), s=-1 glide reflection (Klein bottle). --w --h --e in px numbers */
+vec-cover{
+  --w:240; --h:64; --e:0; --s:1;
+  position:relative; display:block; overflow:hidden;
+  width:calc(var(--w) * 1px); height:calc(var(--h) * 5px + 2.6rem); margin:0 0 2rem;
+  border:1px solid #0003; border-radius:12px; font:700 calc(var(--h) * .7px)/1 system-ui, sans-serif;
+}
+vec-cover[group=torus]{ --s:1; --e:0; }
+vec-cover[group=skew]{  --s:1; --e:40; }
+vec-cover[group=klein]{ --s:-1; --e:0; }
+vec-cover > vec-row{
+  --j:0; --sj:1; position:absolute; left:0; right:0; top:calc(var(--h) * 2px);
+  display:block; height:calc(var(--h) * 1px); line-height:calc(var(--h) * 1px);
+  text-align:justify; text-align-last:justify;
+  color:hsl(calc(210 + (1 - var(--sj)) * 72), 70%, 50%);
+  transform:matrix(var(--sj), 0, 0, 1, calc(var(--j) * var(--e) * (1 + var(--s)) / 2), calc(var(--j) * var(--h)));
+}
+vec-cover > vec-row:nth-child(1){ --j:-2; --sj:1; }
+vec-cover > vec-row:nth-child(2){ --j:-1; --sj:var(--s); }
+vec-cover > vec-row:nth-child(3){ --j:0;  --sj:1; }
+vec-cover > vec-row:nth-child(4){ --j:1;  --sj:var(--s); }
+vec-cover > vec-row:nth-child(5){ --j:2;  --sj:1; }
+vec-cover::before{
+  content:""; position:absolute; left:50%; top:calc(var(--h) * 2px); box-sizing:border-box;
+  width:calc(var(--h) * 1px); height:calc(var(--h) * 1px); margin-left:calc(var(--h) * -.5px);
+  border:2px dashed #0006; border-radius:6px;
+}
+vec-cover::after{ position:absolute; left:.8rem; bottom:.6rem; font:12px ui-monospace, monospace; color:#333; }
+vec-cover[group=torus]::after, vec-cover[group=skew]::after{ content:"π₁ = ⟨a, b | a b a⁻¹ b⁻¹⟩ ≅ ℤ²"; }
+vec-cover[group=klein]::after{ content:"π₁ = ⟨a, b | b a b⁻¹ a⟩  (b is a glide reflection)"; }

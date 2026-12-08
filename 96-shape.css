@@ -1,0 +1,42 @@
+@keyframes vec-spin{ to{ transform:rotate(360deg); } }
+
+/* a closed shape is a polygon through 24 vertices, 15° apart; 12 radii r0…r11 are mirrored over the second half */
+vec-shape{
+  display:block; width:12rem; height:12rem; background:hsl(var(--hue,200) 70% 55%);
+  --r0:40%; --r1:40%; --r2:40%; --r3:40%; --r4:40%; --r5:40%; --r6:40%; --r7:40%; --r8:40%; --r9:40%; --r10:40%; --r11:40%;
+  --poly: polygon(
+    50% calc(50% - var(--r0)),
+    calc(50% + var(--r1) * .2588) calc(50% - var(--r1) * .9659),
+    calc(50% + var(--r2) * .5) calc(50% - var(--r2) * .866),
+    calc(50% + var(--r3) * .7071) calc(50% - var(--r3) * .7071),
+    calc(50% + var(--r4) * .866) calc(50% - var(--r4) * .5),
+    calc(50% + var(--r5) * .9659) calc(50% - var(--r5) * .2588),
+    calc(50% + var(--r6)) 50%,
+    calc(50% + var(--r7) * .9659) calc(50% + var(--r7) * .2588),
+    calc(50% + var(--r8) * .866) calc(50% + var(--r8) * .5),
+    calc(50% + var(--r9) * .7071) calc(50% + var(--r9) * .7071),
+    calc(50% + var(--r10) * .5) calc(50% + var(--r10) * .866),
+    calc(50% + var(--r11) * .2588) calc(50% + var(--r11) * .9659),
+    50% calc(50% + var(--r0)),
+    calc(50% - var(--r1) * .2588) calc(50% + var(--r1) * .9659),
+    calc(50% - var(--r2) * .5) calc(50% + var(--r2) * .866),
+    calc(50% - var(--r3) * .7071) calc(50% + var(--r3) * .7071),
+    calc(50% - var(--r4) * .866) calc(50% + var(--r4) * .5),
+    calc(50% - var(--r5) * .9659) calc(50% + var(--r5) * .2588),
+    calc(50% - var(--r6)) 50%,
+    calc(50% - var(--r7) * .9659) calc(50% - var(--r7) * .2588),
+    calc(50% - var(--r8) * .866) calc(50% - var(--r8) * .5),
+    calc(50% - var(--r9) * .7071) calc(50% - var(--r9) * .7071),
+    calc(50% - var(--r10) * .5) calc(50% - var(--r10) * .866),
+    calc(50% - var(--r11) * .2588) calc(50% - var(--r11) * .9659));
+  -webkit-clip-path:var(--poly);
+  clip-path:var(--poly);
+}
+
+vec-shape[type=star]  { --hue:45;  --r0:46%; --r1:20%; --r2:46%; --r3:20%; --r4:46%; --r5:20%; --r6:46%; --r7:20%; --r8:46%; --r9:20%; --r10:46%; --r11:20%; }
+vec-shape[type=flower]{ --hue:330; --r0:42%; --r1:30%; --r2:18%; --r3:30%; --r4:42%; --r5:30%; --r6:18%; --r7:30%; --r8:42%; --r9:30%; --r10:18%; --r11:30%; }
+vec-shape[type=gear]  { --hue:210; --r0:42%; --r1:42%; --r2:34%; --r3:34%; --r4:42%; --r5:42%; --r6:34%; --r7:34%; --r8:42%; --r9:42%; --r10:34%; --r11:34%; }
+vec-shape[type=blob]  { --hue:160; --r0:38%; --r1:44%; --r2:40%; --r3:34%; --r4:36%; --r5:43%; --r6:41%; --r7:35%; --r8:39%; --r9:45%; --r10:37%; --r11:33%; }
+vec-shape[spin]{ animation:vec-spin 20s linear infinite; }
+
+@media (prefers-reduced-motion:reduce){ vec-shape[spin]{ animation:none; } }
