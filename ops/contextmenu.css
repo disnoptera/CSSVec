@@ -1,0 +1,84 @@
+/* ============================================================
+   vec-ctxmenu — custom context (right-click) menus
+   Needs one inline event attribute per zone (CSS alone cannot
+   see a contextmenu event). Everything else below is pure CSS.
+   ============================================================ */
+
+@layer vec.ctx {
+
+  vec-ctxzone{
+    position:relative;
+    display:inline-block;
+  }
+
+  vec-ctxmenu{
+    display:none;
+    position:absolute;
+    top:var(--vec-ctx-y, 0);
+    left:var(--vec-ctx-x, 0);
+    min-width:10rem;
+    margin:0;
+    padding:.3rem 0;
+    list-style:none;
+    background:var(--vec-fill, #fff);
+    color:var(--vec-ink, #222);
+    border:1px solid var(--vec-line, #ccc);
+    border-radius:.4rem;
+    box-shadow:0 6px 20px rgba(0,0,0,.18);
+    z-index:1000;
+    font:inherit;
+  }
+
+  vec-ctxzone.vec-ctx-open > vec-ctxmenu{
+    display:block;
+  }
+
+  vec-ctxmenu > *{
+    display:block;
+    padding:.45rem .9rem;
+    cursor:pointer;
+    white-space:nowrap;
+  }
+
+  vec-ctxmenu > *:hover{
+    background:var(--vec-ink, #222);
+    color:var(--vec-fill, #fff);
+  }
+
+  vec-ctxmenu > hr{
+    margin:.25rem 0;
+    border:none;
+    border-top:1px solid var(--vec-line, #ccc);
+  }
+
+  /* disabled items */
+  vec-ctxmenu > [disabled]{
+    opacity:.4;
+    cursor:not-allowed;
+    pointer-events:none;
+  }
+
+  /* submenu support: a item holding a nested vec-ctxmenu */
+  vec-ctxmenu vec-ctxmenu{
+    top:0;
+    left:100%;
+  }
+  vec-ctxmenu > li:has(> vec-ctxmenu):hover > vec-ctxmenu{
+    display:block;
+  }
+
+  /* ---- pure-CSS, no-JS fallback: click/tap instead of right-click ---- */
+  vec-ctxzone.vec-ctx-css{
+    cursor:pointer;
+  }
+  vec-ctxzone.vec-ctx-css > input.vec-ctx-toggle{
+    position:absolute;
+    inset:0;
+    opacity:0;
+    cursor:pointer;
+    z-index:1;
+  }
+  vec-ctxzone.vec-ctx-css > input.vec-ctx-toggle:checked ~ vec-ctxmenu{
+    display:block;
+  }
+}

@@ -158,3 +158,23 @@ The inline drawing I showed in chat uses exactly this pattern. If that drawing l
 - Demos must not contain `<style>` or inline layout CSS. Helpers belong in the stylesheet. Inputs set through `style="--var:…"` are accepted.
 - Don't add new modules for things that fit an existing file. Extend the existing file.
 - Make features general, with free inputs, not restricted presets.
+
+
+---
+
+## X. ops/contextmenu.css (custom right-click menus)
+
+**Status: written by reasoning, not run in a browser, same as everything else in this doc.**
+
+- **`vec-ctxzone`**: wrapper element for anything that should get a custom context menu. Positions its child `vec-ctxmenu` absolutely.
+- **`vec-ctxmenu`**: the menu itself — list items, `<hr>` dividers, `[disabled]` items, nested submenus via `:has()`. Styled from the existing `--vec-fill`, `--vec-ink`, `--vec-line` root variables, so it matches the rest of the framework without new tokens.
+- **Honest limit:** CSS has no `:contextmenu` pseudo-class and cannot read cursor position. A true right-click intercept needs one inline `oncontextmenu="..."` attribute per zone (toggles `.vec-ctx-open` and sets `--vec-ctx-x`/`--vec-ctx-y` from `event.offsetX/Y`). This is the one place in the whole framework that isn't pure CSS.
+- **`.vec-ctx-css` fallback**: a zero-JS variant using a hidden checkbox (same checkbox-hack pattern as elsewhere in the framework). Triggered by click/tap, not an actual right-click, but keeps the "no JavaScript" rule intact for anyone who needs it.
+- **Submenus** need `:has()` — Safari 15.4+, Firefox 121+, Chrome 105+. Should be added to the browser requirements table (section 6) as its own row.
+
+**Wiring:** adds `vec.ctx` to the `@layer` order in `index.css` (after `vec.ops`, before `vec.drift`), and one `@import "ops/contextmenu.css" layer(vec.ctx);` line.
+
+**Not yet done:**
+- No `demo-contextmenu.html` written yet — should follow the existing demo convention (link only `index.css`, "Expect:" lines, no inline `<style>`).
+- Submenu positioning hasn't been checked against a right-edge-of-screen case (could overflow viewport, nothing clamps it).
+- The inline `oncontextmenu` handler closes on next document click but has no Escape-key dismissal and no handling for opening a second menu while one is already open elsewhere on the page.
