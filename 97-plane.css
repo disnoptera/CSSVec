@@ -56,3 +56,8 @@ vec-ray[data-dot]{ --rx:calc(var(--d) * var(--ax)); --ry:calc(var(--d) * var(--a
   }
 }
 @media (prefers-reduced-motion:reduce){ vec-plane[sweep]{ animation:none; } }
+
+
+
+
+s
