@@ -1,17 +1,4 @@
-/* ===== lava lamp preset =====
-   Self-contained: does NOT inherit the goo filter from vec-fluid.
-   Blobs are drawn directly with radial gradients + glow box-shadow.
-
-   Inputs:
-     --lava-hue         base hue of the blobs
-     --lava-bg-top      top of glass gradient
-     --lava-bg-bottom   bottom of glass gradient (warm bulb side)
-     --lava-height      container height
-     --lava-n           number of blobs (also set --n on each child)
-     --lava-speed       rise cycle length                                 */
-
 @layer vec.fluid {
-
   vec-lava {
     --lava-hue: 20;
     --lava-bg-top:    #0a0510;
@@ -20,7 +7,6 @@
     --lava-width:  calc(var(--lava-height) * .34);
     --lava-n: 6;
     --lava-speed: 18s;
-
     position: relative;
     display: block;
     width: var(--lava-width);
@@ -37,46 +23,34 @@
       inset 0 -1rem 3rem rgba(0,0,0,.4),
       inset 0 -5rem 8rem hsla(var(--lava-hue), 95%, 50%, .55);
   }
-
-  /* glass highlight strip */
   vec-lava::before {
     content: "";
     position: absolute;
-    left: 8%; top: 5%;
-    width: 7%; height: 70%;
+    left: 8%; top: 5%; width: 7%; height: 70%;
     background: linear-gradient(to bottom,
       rgba(255,255,255,.28) 0%,
       rgba(255,255,255,.04) 50%,
       transparent 100%);
     border-radius: 50%;
     filter: blur(.3rem);
-    z-index: 5;
-    pointer-events: none;
+    z-index: 5; pointer-events: none;
   }
-
-  /* bulb glow at bottom */
   vec-lava::after {
     content: "";
     position: absolute;
-    left: 50%; bottom: 0;
-    width: 120%; height: 25%;
+    left: 50%; bottom: 0; width: 120%; height: 25%;
     translate: -50% 0;
     background: radial-gradient(ellipse at center top,
       hsla(var(--lava-hue), 100%, 70%, .85) 0%,
       hsla(var(--lava-hue), 100%, 55%, .4) 40%,
       transparent 75%);
-    pointer-events: none;
-    z-index: 4;
+    pointer-events: none; z-index: 4;
   }
-
-  /* the blobs */
   vec-lava > vec-blob {
-    --i: 0; --n: 6;
-    --size: 4.5rem;
+    --i: 0; --n: 6; --size: 4.5rem;
     --hue: var(--lava-hue);
     --speed: var(--lava-speed);
     --delay: calc(var(--i) * var(--speed) / var(--n) * -1);
-
     position: absolute;
     left: 50%; top: 50%;
     width: var(--size); aspect-ratio: 1;
@@ -98,7 +72,6 @@
     animation-delay: var(--delay), var(--delay), var(--delay);
     z-index: 2;
   }
-
   @keyframes vec-lava-rise {
     0%, 8%    { transform: translateY(35%); }
     50%       { transform: translateY(-35%); }
@@ -113,7 +86,6 @@
     50%  { border-radius: 40% 60% 60% 40% / 45% 60% 40% 55%; }
     100% { border-radius: 50% 50% 50% 50% / 50% 50% 50% 50%; }
   }
-
   @media (prefers-reduced-motion: reduce) {
     vec-lava > vec-blob { animation-duration: 0s, 0s, 0s; }
   }
