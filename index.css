@@ -1,9 +1,8 @@
-@layer vec.mv, vec.series, vec.lineage, vec.ops, vec.drift, vec.shader, vec.gradient;
+@layer vec.mv, vec.series, vec.lineage, vec.ops, vec.ctx, vec.drift, vec.shader, vec.gradient, vec.fluid, vec.light;
 
 @import "00-core.css";
 @import "10-golden.css";
 @import "20-topology.css";
-/* @import "30-curves.css";  -- file not present in repo */
 @import "40-calculus.css";
 @import "60-multivector.css";
 @import "70-series.css";
@@ -11,18 +10,12 @@
 @import "ops/macros.css";
 @import "ops/fallback.css";
 @import "ops/sugar-function.css";
-@import "drift/ops.css";
-@import "drift/scene.css";
 @import "shader/shader.css";
 @import "gradient/index.css";
-/* @import "90-defaults.css";  -- file not present in repo */
 @import "95-fill.css";
 @import "96-shape.css";
 @import "97-plane.css";
 @import "98-topology3d.css";
-/* @import "9a-cover.css";  -- withdrawn; content folded into 98-topology3d.css */
-/* @import "9b-chain.css";  -- withdrawn; vec-chain dropped (vec-homology covers Betti numbers) */
-@layer vec.mv, vec.series, vec.lineage, vec.ops, vec.ctx, vec.drift, vec.shader, vec.gradient, vec.fluid, vec.light;
 @import "ops/contextmenu.css" layer(vec.ctx);
 @import "fluid/index.css"     layer(vec.fluid);
 @import "light/index.css"     layer(vec.light);
