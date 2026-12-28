@@ -7,7 +7,7 @@ CSSVEC is a pure-CSS framework: custom `<vec-*>` tags, no JavaScript. It turns e
 
 ## 1. Architecture
 
-- **Macro pattern.** Shortcuts are custom properties computed per element from input properties. This works without `@function`. `@function` versions exist only as optional Chromium-only sugar.
+- **Macro pattern.** Shortcuts are custom properties computed per element from input properties. This works without `@function`. `@function` versions exist only as Chromium Exclusive support handling.
 - **Fallbacks.** `@supports` blocks cover browsers without trig or `pow`/`hypot`. Where possible, values are baked as plain numbers.
 - **Counters as readouts.** `counter-reset` takes `calc()` values, and `content: counter(x)` prints numbers, so results can be shown with no JavaScript.
 - **Registered properties.** `@property` is used for golden-ratio constants and for animated angles (`--vec-t`, `--vec-phase`, `--vec-ang`, `--vec-spin`).
