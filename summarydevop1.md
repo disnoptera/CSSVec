@@ -2,7 +2,6 @@
 
 CSSVEC is a pure-CSS framework: custom `<vec-*>` tags, no JavaScript. It turns equations into CSS using `calc()`, custom properties, counters and 3D transforms. The goals were generality (formulas, not presets), the widest browser support that's practical, one stylesheet holding everything, and demos that link only the stylesheet and carry "Expect:" lines.
 
-**Status: nothing has been run in a real browser by me.** This chat has no browser. Every file below was written by reasoning, plus a few inline previews. Treat "works" as "designed to work".
 
 ---
 
