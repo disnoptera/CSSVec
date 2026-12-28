@@ -1,0 +1,70 @@
+/* ===== lava lamp preset =====
+   A vec-lava is a vec-fluid with: tall aspect, warm gradient, rising blobs,
+   glowing bulb at base.
+
+   Inputs:
+     --lava-hue --lava-bg-top --lava-bg-bottom --lava-height
+     --lava-n   --lava-speed  --lava-viscosity (0..3)                           */
+
+@layer vec.fluid {
+
+  vec-lava {
+    --lava-hue: 20;
+    --lava-bg-top:    #1a0b14;
+    --lava-bg-bottom: #4a1c0a;
+    --lava-height: 28rem;
+    --lava-n: 6;
+    --lava-speed: 14s;
+    --lava-viscosity: 2;
+    --fluid-bg: linear-gradient(to bottom,
+      var(--lava-bg-top) 0%, var(--lava-bg-top) 40%, var(--lava-bg-bottom) 100%);
+    --fluid-blur: .85rem;
+    --fluid-contrast: 22;
+    --fluid-res: var(--lava-viscosity);
+    --n: var(--lava-n);
+    position: relative; display: block;
+    width: calc(var(--lava-height) * .42);
+    height: var(--lava-height);
+    aspect-ratio: auto;
+    overflow: hidden; isolation: isolate;
+    border-radius: 45% 45% 18% 18% / 12% 12% 6% 6%;
+    background: var(--fluid-bg);
+    filter: blur(var(--fluid-blur)) contrast(var(--fluid-contrast));
+    box-shadow:
+      inset 0  2rem 4rem rgba(0,0,0,.4),
+      inset 0 -3rem 5rem hsla(var(--lava-hue), 95%, 55%, .55);
+  }
+
+  vec-lava > vec-blob {
+    --hue: var(--lava-hue);
+    --speed: var(--lava-speed);
+    --amp-x: 6%; --amp-y: 38%;
+    --sat: 95%;  --light: 58%;
+    animation:
+      vec-lava-wobble calc(var(--speed) * 1.3) ease-in-out infinite alternate,
+      vec-lava-rise   var(--speed)             ease-in-out infinite alternate,
+      vec-blob-morph  calc(var(--speed) * .6)  ease-in-out infinite alternate;
+  }
+
+  @keyframes vec-lava-wobble {
+    from { transform: translateX(calc(var(--amp-x) * -1)); }
+    to   { transform: translateX(var(--amp-x)); }
+  }
+  @keyframes vec-lava-rise {
+    0%,  5%   { transform: translateY(var(--amp-y)); }
+    50%       { transform: translateY(calc(var(--amp-y) * -1)); }
+    95%, 100% { transform: translateY(var(--amp-y)); }
+  }
+
+  vec-lava::after {
+    content: "";
+    position: absolute; left: 50%; bottom: 0;
+    width: 60%; height: 20%;
+    translate: -50% 0;
+    background: radial-gradient(ellipse at bottom,
+      hsla(var(--lava-hue), 100%, 70%, .9) 0%,
+      hsla(var(--lava-hue), 100%, 55%, .4) 40%,
+      transparent 75%);
+    pointer-events: none; filter: none; z-index: 2;
+  }
+}

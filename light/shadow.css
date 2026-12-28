@@ -1,0 +1,47 @@
+/* ===== light engine: shadows & bloom =====
+   vec-cast / vec-glow ([vec-glow] attr) / vec-ao                               */
+
+@layer vec.light {
+
+  vec-cast {
+    --shadow-color: rgba(0, 0, 0, .55);
+    --shadow-size:  8rem;
+    --shadow-squash: .22;
+    --shadow-skew: -25deg;
+    --shadow-blur: .6rem;
+    --shadow-offset: 100%;
+    position: absolute; left: 50%; top: var(--shadow-offset);
+    width: var(--shadow-size);
+    height: calc(var(--shadow-size) * var(--shadow-squash));
+    translate: -50% 0; transform: skewX(var(--shadow-skew));
+    background: radial-gradient(ellipse at center,
+      var(--shadow-color) 0%, transparent 70%);
+    filter: blur(var(--shadow-blur));
+    pointer-events: none; z-index: -1;
+  }
+
+  vec-glow {
+    --glow-color: #ffd872;
+    --glow-size: 2rem;
+    --glow-strength: 1;
+    box-shadow:
+      0 0 calc(var(--glow-size) *  .5) calc(var(--glow-size) *  .1 * var(--glow-strength)) var(--glow-color),
+      0 0 calc(var(--glow-size) * 1)   calc(var(--glow-size) *  .2 * var(--glow-strength)) var(--glow-color),
+      0 0 calc(var(--glow-size) * 2.5) calc(var(--glow-size) *  .3 * var(--glow-strength)) var(--glow-color);
+  }
+  [vec-glow] {
+    box-shadow:
+      0 0 calc(var(--glow-size, 2rem) *  .5) var(--glow-color, #fff),
+      0 0 calc(var(--glow-size, 2rem) * 1)   var(--glow-color, #fff),
+      0 0 calc(var(--glow-size, 2rem) * 2.5) var(--glow-color, #fff);
+  }
+
+  vec-ao {
+    --ao-color: rgba(0, 0, 0, .35);
+    --ao-depth: 1rem;
+    position: absolute; inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 var(--ao-depth) var(--ao-color);
+    pointer-events: none;
+  }
+}

@@ -1,0 +1,72 @@
+/* ===== light engine: core =====
+   Pure CSS. No JavaScript.
+
+   Shortcuts (any vec-* element):
+     --vec-lambert : max(0, N·L)       diffuse
+     --vec-atten   : 1/(1+k·d²)        point-light falloff
+     --vec-spec    : pow(max(0,N·H), shiny)  Blinn-Phong specular
+
+   Inputs:
+     Scene:    --lx --ly --lz   --light-color --ambient --intensity
+     Surface:  --nx --ny --nz   --vx --vy --vz   --shiny                        */
+
+@layer vec.light {
+
+  :where(vec-lit, vec-light, vec-surface, vec-beam, vec-glow, vec-cast, [vec-lit]) {
+    --vec-ndotl: calc(var(--nx, 0) * var(--lx-dir, 0)
+                    + var(--ny, 0) * var(--ly-dir, 0)
+                    + var(--nz, 1) * var(--lz-dir, 1));
+    --vec-lambert: max(0, var(--vec-ndotl));
+    --vec-atten: calc(1 / (1 + var(--k, .25) * var(--d, 1) * var(--d, 1)));
+    --hx: calc((var(--lx-dir, 0) + var(--vx, 0)) / 2);
+    --hy: calc((var(--ly-dir, 0) + var(--vy, 0)) / 2);
+    --hz: calc((var(--lz-dir, 1) + var(--vz, 1)) / 2);
+    --vec-ndoth: calc(var(--nx, 0)*var(--hx) + var(--ny, 0)*var(--hy) + var(--nz, 1)*var(--hz));
+    --vec-spec: pow(max(0, var(--vec-ndoth)), var(--shiny, 16));
+  }
+
+  vec-lit {
+    --lx: 30%; --ly: 20%; --lz: 1;
+    --light-color: #fff6d0;
+    --ambient:     #0a0d18;
+    --intensity:   1;
+    position: relative; display: block; isolation: isolate;
+    background: var(--ambient);
+  }
+
+  vec-light {
+    --size: 1.5rem;
+    --bulb-color: var(--light-color, #fff);
+    position: absolute; left: var(--lx); top: var(--ly);
+    width: var(--size); aspect-ratio: 1;
+    margin-left: calc(var(--size) / -2);
+    margin-top:  calc(var(--size) / -2);
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--bulb-color) 0%, transparent 70%);
+    pointer-events: none; z-index: 3; mix-blend-mode: screen;
+  }
+
+  vec-surface {
+    --size: 10rem;
+    --nx: 0; --ny: 0; --nz: 1;
+    --vx: 0; --vy: 0; --vz: 1;
+    --shiny: 24;
+    --tint: var(--light-color, #fff);
+    --base: var(--ambient, #222);
+    position: relative; display: block;
+    width: var(--size); aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle at var(--lx) var(--ly),
+      var(--tint) 0%, var(--base) calc(60% / var(--intensity, 1)));
+    box-shadow:
+      inset 0 0 calc(var(--size) * .15)
+        hsla(0, 0%, 100%, calc(var(--vec-spec, 0) * .4));
+  }
+  vec-surface[shape="rect"] { border-radius: .4rem; }
+  vec-surface[shape="pill"] { border-radius: 999px; aspect-ratio: 3 / 1; }
+  vec-surface[shape="none"] { border-radius: 0; }
+
+  @supports not (width: calc(pow(2, 2) * 1px)) {
+    vec-surface { box-shadow: none; }
+  }
+}

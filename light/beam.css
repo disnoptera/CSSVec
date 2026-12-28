@@ -1,0 +1,59 @@
+/* ===== light engine: beams & cones =====
+   vec-beam : rectangular visible ray (clip-path cone)
+   vec-cone : conic-gradient flashlight cone                                    */
+
+@layer vec.light {
+
+  vec-beam {
+    --angle: 30deg;
+    --length: 18rem; --width: 5rem;
+    --beam-color: hsla(50, 100%, 70%, .22);
+    --spread: .4;
+    --rays: 0;
+    position: absolute;
+    left: var(--lx, 50%); top: var(--ly, 50%);
+    width: var(--length); height: var(--width);
+    transform-origin: 0 50%; rotate: var(--angle);
+    pointer-events: none; z-index: 2;
+    mix-blend-mode: screen; filter: blur(.25rem);
+    clip-path: polygon(
+      0 calc(50% - var(--width) * .05),
+      0 calc(50% + var(--width) * .05),
+      100% calc(50% + var(--width) * .5 * (1 + var(--spread))),
+      100% calc(50% - var(--width) * .5 * (1 + var(--spread)))
+    );
+    background: linear-gradient(to right, var(--beam-color) 0%, transparent 100%);
+  }
+  vec-beam[rays] {
+    background:
+      repeating-linear-gradient(to bottom,
+        transparent 0,
+        transparent calc(var(--width) / var(--rays, 6) * .4),
+        var(--beam-color) calc(var(--width) / var(--rays, 6) * .4),
+        var(--beam-color) calc(var(--width) / var(--rays, 6) * .6)),
+      linear-gradient(to right, var(--beam-color) 0%, transparent 100%);
+  }
+
+  vec-cone {
+    --angle: 0deg;
+    --spread-deg: 60deg;
+    --length: 16rem;
+    --cone-color: hsla(50, 100%, 65%, .18);
+    position: absolute;
+    left: var(--lx, 50%); top: var(--ly, 50%);
+    width: var(--length); aspect-ratio: 1;
+    margin-left: calc(var(--length) * -1);
+    margin-top:  calc(var(--length) / -2);
+    transform-origin: 100% 50%; rotate: var(--angle);
+    pointer-events: none; z-index: 2; mix-blend-mode: screen;
+    background: conic-gradient(from calc(180deg - var(--spread-deg) / 2) at 100% 50%,
+      transparent 0deg,
+      var(--cone-color) calc(var(--spread-deg) / 2),
+      var(--cone-color) calc(var(--spread-deg) / 2),
+      transparent var(--spread-deg),
+      transparent 360deg);
+    mask: radial-gradient(circle at 100% 50%,
+      black 0%, black 70%, transparent 100%);
+    filter: blur(.4rem);
+  }
+}

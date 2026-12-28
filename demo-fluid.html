@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSSVec · fluid + lava lamp</title>
+<link rel="stylesheet" href="index.css">
+</head>
+<body style="background:#111; color:#ddd; font:14px system-ui; padding:2rem; display:flex; gap:3rem; flex-wrap:wrap;">
+<section>
+  <h3>vec-fluid — metaballs (res 2)</h3>
+  <vec-fluid style="--n:6; width:20rem;">
+    <vec-blob style="--i:0; --n:6;"></vec-blob>
+    <vec-blob style="--i:1; --n:6;"></vec-blob>
+    <vec-blob style="--i:2; --n:6;"></vec-blob>
+    <vec-blob style="--i:3; --n:6;"></vec-blob>
+    <vec-blob style="--i:4; --n:6;"></vec-blob>
+    <vec-blob style="--i:5; --n:6;"></vec-blob>
+    <vec-count></vec-count>
+  </vec-fluid>
+</section>
+<section>
+  <h3>vec-fluid — res 3, cool palette</h3>
+  <vec-fluid style="--n:4; --fluid-res:3; --fluid-blur:1.1rem; width:20rem;">
+    <vec-blob style="--i:0; --n:4; --hue:200; --hue-range:40;"></vec-blob>
+    <vec-blob style="--i:1; --n:4; --hue:200; --hue-range:40;"></vec-blob>
+    <vec-blob style="--i:2; --n:4; --hue:200; --hue-range:40;"></vec-blob>
+    <vec-blob style="--i:3; --n:4; --hue:200; --hue-range:40;"></vec-blob>
+    <vec-count></vec-count>
+  </vec-fluid>
+</section>
+<section>
+  <h3>vec-lava — lava lamp preset</h3>
+  <vec-lava style="--lava-n:5;">
+    <vec-blob style="--i:0; --n:5;"></vec-blob>
+    <vec-blob style="--i:1; --n:5;"></vec-blob>
+    <vec-blob style="--i:2; --n:5;"></vec-blob>
+    <vec-blob style="--i:3; --n:5;"></vec-blob>
+    <vec-blob style="--i:4; --n:5;"></vec-blob>
+  </vec-lava>
+</section>
+</body>
+</html>

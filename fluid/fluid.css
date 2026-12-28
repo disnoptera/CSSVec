@@ -1,0 +1,120 @@
+/* ===== fluid dynamics: metaballs, blob deformation =====
+   Pure CSS. No JavaScript.
+
+   Technique (goo filter):
+     parent sets filter: blur(b) contrast(c)
+     children are solid shapes; blur smears them together,
+     contrast re-sharpens the merged outline into one blobby silhouette.
+
+   Inputs (inherit; set what you use):
+     --fluid-blur       smoothing radius
+     --fluid-contrast   edge sharpness
+     --fluid-bg         container backdrop (contrast() needs an opaque bg)
+     --fluid-res        0..3 morph complexity                                   */
+
+@layer vec.fluid {
+
+  vec-fluid {
+    --fluid-blur: .9rem;
+    --fluid-contrast: 20;
+    --fluid-bg: #0b0b12;
+    --fluid-res: 2;
+    position: relative; display: block;
+    width: 100%; aspect-ratio: 1;
+    overflow: hidden; isolation: isolate;
+    background: var(--fluid-bg);
+    filter: blur(var(--fluid-blur)) contrast(var(--fluid-contrast));
+  }
+
+  vec-blob {
+    --i: 0; --n: 1;
+    --size: 6rem;
+    --hue: 20; --hue-range: 60;
+    --sat: 90%; --light: 55%;
+    --speed: 9s;
+    --amp-x: 18%; --amp-y: 30%;
+    --h:     calc(var(--hue) + var(--i) * var(--hue-range) / var(--n));
+    --delay: calc(var(--i) * var(--speed) / var(--n) * -1);
+    position: absolute; left: 50%; top: 50%;
+    width: var(--size); aspect-ratio: 1;
+    margin-left: calc(var(--size) / -2);
+    margin-top:  calc(var(--size) / -2);
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%,
+      hsl(var(--h) var(--sat) calc(var(--light) + 18%)) 0%,
+      hsl(var(--h) var(--sat) var(--light))             70%);
+    animation:
+      vec-blob-x     calc(var(--speed) * 1.3)  ease-in-out infinite alternate,
+      vec-blob-y     var(--speed)              ease-in-out infinite alternate,
+      vec-blob-morph calc(var(--speed) *  .7)  ease-in-out infinite alternate;
+    animation-delay: var(--delay), var(--delay), var(--delay);
+  }
+
+  @keyframes vec-blob-x {
+    from { transform: translateX(calc(var(--amp-x) * -1)); }
+    to   { transform: translateX(var(--amp-x)); }
+  }
+  @keyframes vec-blob-y {
+    from { transform: translateY(calc(var(--amp-y) * -1)); }
+    to   { transform: translateY(var(--amp-y)); }
+  }
+  @keyframes vec-blob-morph {
+    0%   { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+    25%  { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+    50%  { border-radius: 70% 30% 50% 50% / 40% 60% 60% 40%; }
+    75%  { border-radius: 40% 60% 60% 40% / 70% 30% 50% 50%; }
+    100% { border-radius: 50% 50% 40% 60% / 30% 70% 40% 60%; }
+  }
+
+  vec-fluid[style*="--fluid-res:0"] vec-blob,
+  vec-fluid[data-res="0"]            vec-blob {
+    animation-name: vec-blob-x, vec-blob-y, vec-blob-morph-0;
+  }
+  vec-fluid[style*="--fluid-res:1"] vec-blob,
+  vec-fluid[data-res="1"]            vec-blob {
+    animation-name: vec-blob-x, vec-blob-y, vec-blob-morph-1;
+  }
+  vec-fluid[style*="--fluid-res:3"] vec-blob,
+  vec-fluid[data-res="3"]            vec-blob {
+    animation-name: vec-blob-x, vec-blob-y, vec-blob-morph-3;
+  }
+  @keyframes vec-blob-morph-0 {
+    from { border-radius: 50% 50% 50% 50% / 50% 50% 50% 50%; }
+    to   { border-radius: 45% 55% 55% 45% / 55% 45% 45% 55%; }
+  }
+  @keyframes vec-blob-morph-1 {
+    0%   { border-radius: 55% 45% 50% 50% / 50% 55% 45% 50%; }
+    50%  { border-radius: 45% 55% 50% 50% / 55% 50% 50% 45%; }
+    100% { border-radius: 50% 50% 55% 45% / 50% 45% 55% 50%; }
+  }
+  @keyframes vec-blob-morph-3 {
+    0%   { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+    14%  { border-radius: 35% 65% 65% 35% / 45% 55% 45% 55%; }
+    28%  { border-radius: 70% 30% 50% 50% / 30% 70% 50% 50%; }
+    42%  { border-radius: 25% 75% 40% 60% / 65% 35% 60% 40%; }
+    57%  { border-radius: 80% 20% 60% 40% / 40% 60% 25% 75%; }
+    71%  { border-radius: 40% 60% 25% 75% / 55% 45% 75% 25%; }
+    85%  { border-radius: 55% 45% 70% 30% / 25% 75% 40% 60%; }
+    100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+  }
+
+  vec-fluid vec-count::after {
+    content: "n=" counter(N) "  blur=" counter(B) "e-2rem  res=" counter(R);
+    position: absolute; left: .5rem; bottom: .5rem;
+    font: .7rem ui-monospace, monospace; color: #fff; opacity: .6;
+    filter: none;
+  }
+  vec-fluid {
+    counter-reset:
+      N   var(--n, 1)
+      B   calc(var(--fluid-blur) / 1rem * 100)
+      R   var(--fluid-res, 2);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    vec-blob { animation-duration: 0s, 0s, 0s; }
+  }
+  @supports not (filter: contrast(10)) {
+    vec-fluid { filter: none; }
+  }
+}
