@@ -1,0 +1,11 @@
+--- index.css
++++ index.css
+@@ -22,5 +22,7 @@
+ @import "98-topology3d.css";
+ /* @import "9a-cover.css";  -- withdrawn; content folded into 98-topology3d.css */
+ /* @import "9b-chain.css";  -- withdrawn; vec-chain dropped (vec-homology covers Betti numbers) */
+-@layer vec.mv, vec.series, vec.lineage, vec.ops, vec.ctx, vec.drift, vec.shader, vec.gradient;
++@layer vec.mv, vec.series, vec.lineage, vec.ops, vec.ctx, vec.drift, vec.shader, vec.gradient, vec.fluid, vec.light;
+ @import "ops/contextmenu.css" layer(vec.ctx);
++@import "fluid/index.css"     layer(vec.fluid);
++@import "light/index.css"     layer(vec.light);
