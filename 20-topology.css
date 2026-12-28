@@ -91,7 +91,7 @@
   }
   vec-euler[surface=sphere]{ --V:8;  --E:12; --F:6;  }   /* cube: χ=2  */
   vec-euler[surface=torus] { --V:16; --E:32; --F:16; }   /* χ=0        */
-  vec-euler[surface=double-torus]{ --V:20; --E:42; --F:18; } /* χ=−2   */
+  vec-euler[surface=double-torus]{ --V:20; --E:42; --F:20; } /* χ=−2   */
   
   /* readouts for any shape: <vec-count></vec-count> inside the shape */
   vec-count::after{ content:"V=" counter(V) "  E=" counter(E); font:.75rem ui-monospace,monospace; }

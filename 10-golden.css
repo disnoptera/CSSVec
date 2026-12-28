@@ -4,7 +4,7 @@
 @property --vec-phi-sq       { syntax:'<number>'; inherits:true; initial-value:2.618033988749895; }
 @property --vec-sqrt5        { syntax:'<number>'; inherits:true; initial-value:2.23606797749979; }
 @property --vec-golden-angle { syntax:'<angle>';  inherits:true; initial-value:137.50776405003785deg; }
-@property --vec-pi           { syntax:'<angle>';  inherits:true; initial-value:3.1415926535897932384626433832795028841971693993751058209749445923078164062862089986280348253421170679; }
+@property --vec-pi           { syntax:'<angle>';  inherits:true; initial-value:3.1415926535897932384626433832795028841971693993751058209749445923078164062862089986280348253421170679rad; }
 
 
 /* derived check: φ = (1 + √5)/2  →  calc((1 + sqrt(5)) / 2) */
