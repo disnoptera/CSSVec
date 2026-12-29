@@ -1,0 +1,163 @@
+
+@layer vec.web {
+
+  vec-type {
+
+    --type-min: 1rem;
+
+    --type-max: 3rem;
+
+    --type-vw: 4vw;
+
+    font-size: clamp(var(--type-min), var(--type-vw), var(--type-max));
+
+    display: inline-block;
+
+    line-height: 1.1;
+
+  }
+
+  vec-wave { display: inline-block; }
+
+  vec-wave > * {
+
+    display: inline-block;
+
+    animation: vec-wave-up var(--wave-speed, 1.8s) ease-in-out infinite;
+
+    animation-delay: calc(var(--i, 0) * var(--wave-stagger, .08s));
+
+  }
+
+  @keyframes vec-wave-up {
+
+    0%, 100% { transform: translateY(0); }
+
+    50%      { transform: translateY(-.4em); }
+
+  }
+
+  vec-shimmer {
+
+    background: linear-gradient(90deg,
+
+      var(--shimmer-dim, #555) 0%,
+
+      var(--shimmer-dim, #555) 45%,
+
+      var(--shimmer-bright, #fff) 50%,
+
+      var(--shimmer-dim, #555) 55%,
+
+      var(--shimmer-dim, #555) 100%);
+
+    background-size: 200% 100%;
+
+    background-position: 100% 0;
+
+    -webkit-background-clip: text;
+
+    background-clip: text;
+
+    color: transparent;
+
+    animation: vec-shimmer-sweep var(--shimmer-speed, 3s) linear infinite;
+
+    display: inline-block;
+
+  }
+
+  @keyframes vec-shimmer-sweep {
+
+    to { background-position: -100% 0; }
+
+  }
+
+  vec-glitch {
+
+    position: relative;
+
+    display: inline-block;
+
+    color: var(--glitch-color, currentColor);
+
+  }
+
+  vec-glitch::before, vec-glitch::after {
+
+    content: attr(data-text);
+
+    position: absolute;
+
+    top: 0; left: 0;
+
+    width: 100%;
+
+    overflow: hidden;
+
+  }
+
+  vec-glitch::before {
+
+    color: var(--glitch-a, #f0f);
+
+    animation: vec-glitch-a 2s infinite steps(10);
+
+  }
+
+  vec-glitch::after {
+
+    color: var(--glitch-b, #0ff);
+
+    animation: vec-glitch-b 2.5s infinite steps(10);
+
+  }
+
+  @keyframes vec-glitch-a {
+
+    0%, 100% { clip-path: inset(0 0 100% 0); transform: translate(0); }
+
+    20%      { clip-path: inset(10% 0 80% 0); transform: translate(-2px, 1px); }
+
+    50%      { clip-path: inset(40% 0 30% 0); transform: translate(2px, -1px); }
+
+  }
+
+  @keyframes vec-glitch-b {
+
+    0%, 100% { clip-path: inset(100% 0 0 0); transform: translate(0); }
+
+    30%      { clip-path: inset(20% 0 60% 0); transform: translate(2px, 1px); }
+
+    70%      { clip-path: inset(60% 0 20% 0); transform: translate(-2px, -1px); }
+
+  }
+
+  vec-weight {
+
+    animation: vec-weight-swing var(--weight-speed, 3s) ease-in-out infinite alternate;
+
+    display: inline-block;
+
+  }
+
+  @keyframes vec-weight-swing {
+
+    from { font-weight: var(--weight-min, 200); }
+
+    to   { font-weight: var(--weight-max, 900); }
+
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+
+    vec-wave > *, vec-shimmer, vec-glitch::before, vec-glitch::after, vec-weight {
+
+      animation-duration: 0s;
+
+    }
+
+  }
+
+}
+

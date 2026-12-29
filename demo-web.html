@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>CSSVec · web design features</title>
+
+<link rel="stylesheet" href="index.css">
+
+<style>
+
+  body { background: #111; color: #eee; font: 15px system-ui; padding: 2rem; max-width: 900px; margin: auto; }
+
+  h2 { margin-top: 3rem; border-bottom: 1px solid #333; padding-bottom: .4rem; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1rem 0; }
+
+  .card { background: #222; padding: 1.5rem; border-radius: .6rem; text-align: center; }
+
+  label.open-side { display: inline-block; padding: .6rem 1rem; background: #4a6; color: #fff; border-radius: .3rem; cursor: pointer; }
+
+</style>
+
+</head>
+
+<body>
+
+
+
+<h1>CSSVec · web design features</h1>
+
+
+
+<h2>Hover effects — [vec-hover="type"]</h2>
+
+<div class="grid">
+
+  <div class="card" vec-hover="lift">lift</div>
+
+  <div class="card" vec-hover="glow" style="--hover-glow-color:#4af;">glow</div>
+
+  <div class="card" vec-hover="tilt">tilt</div>
+
+  <div class="card" vec-hover="shimmer">shimmer</div>
+
+  <div class="card" vec-hover="scale">scale</div>
+
+  <div class="card" vec-hover="lift glow" style="--hover-glow-color:#fa4;">lift + glow</div>
+
+</div>
+
+<p>Hover these links — <a vec-hover="underline" href="#" style="color:#4af;">underline from center</a> · <a vec-hover="underline" href="#" style="color:#fa4;">another link</a></p>
+
+<p vec-hover-group>Focus group (hover one, others dim):
+
+  <span vec-hover="focus" style="margin:0 .5rem;">one</span>
+
+  <span vec-hover="focus" style="margin:0 .5rem;">two</span>
+
+  <span vec-hover="focus" style="margin:0 .5rem;">three</span>
+
+</p>
+
+
+
+<h2>Sidebar menu — vec-sidemenu</h2>
+
+<input type="checkbox" id="sm" class="vec-sidemenu-toggle">
+
+<label for="sm" class="open-side">Open right sidebar</label>
+
+<vec-sidemenu>
+
+  <a>Dashboard</a>
+
+  <a>Projects</a>
+
+  <a>Settings</a>
+
+  <hr>
+
+  <a>Sign out</a>
+
+  <label for="sm" style="margin-top:2rem;color:#a44;cursor:pointer;">Close</label>
+
+</vec-sidemenu>
+
+
+
+<h2>Text animations</h2>
+
+<p><vec-type style="--type-min:1.5rem; --type-max:4rem; --type-vw:6vw;">Fluid type scales with viewport</vec-type></p>
+
+<p style="font-size:2rem;"><vec-wave>
+
+  <span style="--i:0;">W</span><span style="--i:1;">A</span><span style="--i:2;">V</span><span style="--i:3;">E</span><span style="--i:4;">&nbsp;</span><span style="--i:5;">T</span><span style="--i:6;">E</span><span style="--i:7;">X</span><span style="--i:8;">T</span>
+
+</vec-wave></p>
+
+<p style="font-size:2rem; color:#aaa;"><vec-shimmer style="--shimmer-bright:#fff; --shimmer-dim:#666;">shimmering silver</vec-shimmer></p>
+
+<p style="font-size:2rem;"><vec-glitch data-text="GLITCH">GLITCH</vec-glitch></p>
+
+<p style="font-size:2rem;"><vec-weight style="font-variation-settings:'wght' 400;">heavy ↔ thin</vec-weight></p>
+
+
+
+<h2>Color animations</h2>
+
+<p style="font-size:1.8rem;"><vec-chroma>cycling hue</vec-chroma></p>
+
+<p style="font-size:1.8rem;"><vec-prism>prism rainbow sweep</vec-prism></p>
+
+<p style="font-size:1.4rem;"><vec-pulse>pulsing fade</vec-pulse></p>
+
+<p style="font-size:1.4rem;"><vec-breath style="--breath-hue:300;">breathing color (change --breath-hue)</vec-breath></p>
+
+<div style="margin:1rem 0; padding:1rem; color:#fff; border-radius:.5rem;" vec-chroma="bg">background cycling</div>
+
+
+
+</body>
+
+</html>
+

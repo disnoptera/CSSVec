@@ -1,0 +1,161 @@
+
+@layer vec.web {
+
+  vec-ctxzone.vec-ctx-open > vec-ctxmenu[animate="unfurl"],
+
+  vec-ctxzone.vec-ctx-css > input:checked ~ vec-ctxmenu[animate="unfurl"] {
+
+    animation: vec-ctx-unfurl .2s ease-out;
+
+    transform-origin: top left;
+
+  }
+
+  @keyframes vec-ctx-unfurl {
+
+    from { transform: scale(.7); opacity: 0; }
+
+    to   { transform: scale(1);  opacity: 1; }
+
+  }
+
+  vec-ctxzone.vec-ctx-open > vec-ctxmenu[animate="slide"],
+
+  vec-ctxzone.vec-ctx-css > input:checked ~ vec-ctxmenu[animate="slide"] {
+
+    animation: vec-ctx-slide .25s ease-out;
+
+  }
+
+  @keyframes vec-ctx-slide {
+
+    from { transform: translateX(-1.5rem); opacity: 0; }
+
+    to   { transform: translateX(0);       opacity: 1; }
+
+  }
+
+  vec-ctxzone.vec-ctx-open > vec-ctxmenu[animate="fade"],
+
+  vec-ctxzone.vec-ctx-css > input:checked ~ vec-ctxmenu[animate="fade"] {
+
+    animation: vec-ctx-fade .3s ease-out;
+
+  }
+
+  @keyframes vec-ctx-fade {
+
+    from { opacity: 0; }
+
+    to   { opacity: 1; }
+
+  }
+
+  vec-sidemenu {
+
+    position: fixed;
+
+    top: 0; right: 0;
+
+    width: var(--sidemenu-width, 18rem);
+
+    height: 100vh;
+
+    background: var(--vec-fill, #fff);
+
+    color: var(--vec-ink, #222);
+
+    border-left: 1px solid var(--vec-line, #ccc);
+
+    box-shadow: -1rem 0 2rem rgba(0,0,0,.2);
+
+    transform: translateX(100%);
+
+    transition: transform .3s ease;
+
+    z-index: 999;
+
+    padding: 2rem 1rem;
+
+    overflow-y: auto;
+
+    display: block;
+
+  }
+
+  vec-sidemenu[open], vec-sidemenu.open {
+
+    transform: translateX(0);
+
+  }
+
+  vec-sidemenu > * {
+
+    display: block;
+
+    padding: .6rem 1rem;
+
+    cursor: pointer;
+
+    border-radius: .3rem;
+
+    color: inherit;
+
+    text-decoration: none;
+
+  }
+
+  vec-sidemenu > *:hover {
+
+    background: rgba(0,0,0,.08);
+
+  }
+
+  vec-sidemenu > hr {
+
+    border: none;
+
+    border-top: 1px solid var(--vec-line, #ccc);
+
+    margin: .5rem 0;
+
+  }
+
+  vec-sidemenu[from="left"] {
+
+    right: auto; left: 0;
+
+    border-left: none;
+
+    border-right: 1px solid var(--vec-line, #ccc);
+
+    box-shadow: 1rem 0 2rem rgba(0,0,0,.2);
+
+    transform: translateX(-100%);
+
+  }
+
+  vec-sidemenu[from="left"][open],
+
+  vec-sidemenu[from="left"].open {
+
+    transform: translateX(0);
+
+  }
+
+  input.vec-sidemenu-toggle { display: none; }
+
+  input.vec-sidemenu-toggle:checked ~ vec-sidemenu {
+
+    transform: translateX(0);
+
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+
+    vec-sidemenu { transition: none; }
+
+  }
+
+}
+

@@ -1,0 +1,119 @@
+
+@layer vec.web {
+
+  vec-chroma {
+
+    animation: vec-chroma-cycle var(--chroma-speed, 6s) linear infinite;
+
+  }
+
+  @keyframes vec-chroma-cycle {
+
+    0%   { color: hsl(0,   var(--chroma-sat, 90%), var(--chroma-light, 55%)); }
+
+    100% { color: hsl(360, var(--chroma-sat, 90%), var(--chroma-light, 55%)); }
+
+  }
+
+  [vec-chroma="bg"] {
+
+    animation: vec-chroma-bg var(--chroma-speed, 6s) linear infinite;
+
+  }
+
+  @keyframes vec-chroma-bg {
+
+    0%   { background-color: hsl(0,   var(--chroma-sat, 90%), var(--chroma-light, 55%)); }
+
+    100% { background-color: hsl(360, var(--chroma-sat, 90%), var(--chroma-light, 55%)); }
+
+  }
+
+  vec-pulse {
+
+    animation: vec-pulse-fade var(--pulse-speed, 2s) ease-in-out infinite alternate;
+
+    display: inline-block;
+
+  }
+
+  @keyframes vec-pulse-fade {
+
+    from { opacity: var(--pulse-min, .5); }
+
+    to   { opacity: var(--pulse-max, 1); }
+
+  }
+
+  vec-prism {
+
+    background: linear-gradient(90deg,
+
+      hsl(0, 90%, 60%), hsl(60, 90%, 60%), hsl(120, 90%, 55%),
+
+      hsl(180, 90%, 55%), hsl(240, 90%, 60%), hsl(300, 90%, 60%),
+
+      hsl(360, 90%, 60%));
+
+    background-size: 300% 100%;
+
+    animation: vec-prism-sweep var(--prism-speed, 8s) linear infinite;
+
+    -webkit-background-clip: text;
+
+    background-clip: text;
+
+    color: transparent;
+
+    display: inline-block;
+
+  }
+
+  @keyframes vec-prism-sweep {
+
+    to { background-position: 300% 0; }
+
+  }
+
+  vec-breath {
+
+    --breath-hue: 200;
+
+    animation: vec-breath-cycle var(--breath-speed, 5s) ease-in-out infinite alternate;
+
+    display: inline-block;
+
+  }
+
+  @keyframes vec-breath-cycle {
+
+    from {
+
+      color: hsl(var(--breath-hue), 40%, 50%);
+
+      filter: brightness(.9);
+
+    }
+
+    to {
+
+      color: hsl(var(--breath-hue), 90%, 65%);
+
+      filter: brightness(1.15);
+
+    }
+
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+
+    vec-chroma, [vec-chroma="bg"], vec-pulse, vec-prism, vec-breath {
+
+      animation-duration: 0s;
+
+    }
+
+  }
+
+}
+
