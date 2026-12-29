@@ -1,0 +1,57 @@
+@layer vec.web {
+  [vec-btn] {
+    display: inline-block; padding: .5rem 1rem;
+    background: var(--btn-bg, var(--vec-ink, #333));
+    color: var(--btn-fg, var(--vec-fill, #fff));
+    border: none; border-radius: var(--btn-radius, .4rem);
+    cursor: pointer; font: inherit;
+    transition: transform .1s ease, box-shadow .2s ease, background .2s ease;
+  }
+  [vec-btn]:hover { background: var(--btn-bg-hover, #4a6); }
+
+  [vec-btn~="press"]:active { transform: translateY(2px); }
+
+  [vec-btn~="ripple"] { position: relative; overflow: hidden; }
+  [vec-btn~="ripple"]::after {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(circle, rgba(255,255,255,.5) 0%, transparent 70%);
+    opacity: 0; transform: scale(0);
+    transition: opacity .4s, transform .4s;
+    pointer-events: none;
+  }
+  [vec-btn~="ripple"]:active::after {
+    opacity: 1; transform: scale(2); transition: 0s;
+  }
+
+  [vec-btn~="pulse"] { animation: vec-btn-pulse 2s ease-in-out infinite; }
+  @keyframes vec-btn-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 var(--btn-pulse-color, rgba(74,170,255,.6)); }
+    50%      { box-shadow: 0 0 0 .6rem rgba(74,170,255,0); }
+  }
+
+  [vec-btn~="loading"] { position: relative; overflow: hidden; }
+  [vec-btn~="loading"]::before {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0;
+    height: 3px; background: var(--btn-loading-color, #fff);
+    animation: vec-btn-loading 1.2s ease-in-out infinite;
+  }
+  @keyframes vec-btn-loading {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+
+  [vec-btn~="icon-spin"]:hover { animation: vec-btn-spin .6s linear; }
+  @keyframes vec-btn-spin { to { transform: rotate(360deg); } }
+
+  [vec-btn~="gradient"] {
+    background: linear-gradient(135deg, var(--btn-grad-from, #4af), var(--btn-grad-to, #fa4));
+    background-size: 200% 200%; background-position: 0% 0%;
+    transition: background-position .5s ease;
+  }
+  [vec-btn~="gradient"]:hover { background-position: 100% 100%; }
+
+  @media (prefers-reduced-motion: reduce) {
+    [vec-btn], [vec-btn~="pulse"], [vec-btn~="loading"]::before,
+    [vec-btn~="icon-spin"], [vec-btn~="gradient"] { animation: none; transition: none; }
+  }
+}

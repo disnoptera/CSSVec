@@ -1,111 +1,77 @@
-
 @layer vec.web {
-
-  [vec-hover~="lift"] {
-
-    transition: transform .3s ease, box-shadow .3s ease;
-
-  }
-
+  [vec-hover~="lift"] { transition: transform .3s ease, box-shadow .3s ease; }
   [vec-hover~="lift"]:hover {
-
     transform: translateY(var(--hover-lift, -.4rem));
-
     box-shadow: 0 var(--hover-lift-shadow, 1rem) 2rem rgba(0,0,0,.25);
-
   }
-
   [vec-hover~="glow"] { transition: box-shadow .3s ease; }
-
-  [vec-hover~="glow"]:hover {
-
-    box-shadow: 0 0 var(--hover-glow-size, 1.5rem) var(--hover-glow-color, currentColor);
-
-  }
-
-  [vec-hover~="tilt"] {
-
-    transition: transform .3s ease;
-
-    transform-style: preserve-3d;
-
-  }
-
+  [vec-hover~="glow"]:hover { box-shadow: 0 0 var(--hover-glow-size, 1.5rem) var(--hover-glow-color, currentColor); }
+  [vec-hover~="tilt"] { transition: transform .3s ease; transform-style: preserve-3d; }
   [vec-hover~="tilt"]:hover {
-
     transform: perspective(600px) rotateX(var(--hover-tilt-x, -8deg)) rotateY(var(--hover-tilt-y, 8deg));
-
   }
-
   [vec-hover~="shimmer"] { position: relative; overflow: hidden; }
-
   [vec-hover~="shimmer"]::after {
-
-    content: "";
-
-    position: absolute; top: 0; left: -100%;
-
+    content: ""; position: absolute; top: 0; left: -100%;
     width: 100%; height: 100%;
-
-    background: linear-gradient(90deg,
-
-      transparent 0%,
-
-      hsla(0, 0%, 100%, var(--hover-shimmer-strength, .35)) 50%,
-
-      transparent 100%);
-
-    transition: left .6s ease;
-
-    pointer-events: none;
-
+    background: linear-gradient(90deg, transparent 0%, hsla(0,0%,100%, var(--hover-shimmer-strength, .35)) 50%, transparent 100%);
+    transition: left .6s ease; pointer-events: none;
   }
-
   [vec-hover~="shimmer"]:hover::after { left: 100%; }
-
   [vec-hover~="underline"] { position: relative; display: inline-block; }
-
   [vec-hover~="underline"]::after {
-
-    content: "";
-
-    position: absolute; left: 50%; bottom: 0;
-
-    width: 0; height: 2px;
-
-    background: var(--hover-underline-color, currentColor);
-
+    content: ""; position: absolute; left: 50%; bottom: 0;
+    width: 0; height: 2px; background: var(--hover-underline-color, currentColor);
     transition: width .3s ease, left .3s ease;
-
   }
-
   [vec-hover~="underline"]:hover::after { width: 100%; left: 0; }
-
   [vec-hover~="scale"] { transition: transform .3s ease; }
-
   [vec-hover~="scale"]:hover { transform: scale(var(--hover-scale, 1.05)); }
-
   [vec-hover-group] [vec-hover~="focus"] { transition: opacity .3s ease; }
+  [vec-hover-group]:has([vec-hover~="focus"]:hover) [vec-hover~="focus"]:not(:hover) { opacity: var(--hover-focus-dim, .3); }
 
-  [vec-hover-group]:has([vec-hover~="focus"]:hover) [vec-hover~="focus"]:not(:hover) {
-
-    opacity: var(--hover-focus-dim, .3);
-
+  [vec-hover~="bounce"] { transition: transform .2s cubic-bezier(.68, -0.55, .27, 1.55); }
+  [vec-hover~="bounce"]:hover { transform: scale(var(--hover-bounce, 1.12)); }
+  [vec-hover~="pop"]:hover { animation: vec-hover-pop .4s ease; }
+  @keyframes vec-hover-pop { 0%{transform:scale(1);} 40%{transform:scale(1.2);} 100%{transform:scale(1.08);} }
+  [vec-hover~="rotate"] { transition: transform .3s ease; }
+  [vec-hover~="rotate"]:hover { transform: rotate(var(--hover-rotate, 5deg)); }
+  [vec-hover~="squish"] { transition: transform .3s cubic-bezier(.34, 1.56, .64, 1); }
+  [vec-hover~="squish"]:hover { transform: scale(var(--hover-squish-x, 1.1), var(--hover-squish-y, .9)); }
+  [vec-hover~="neon"] { transition: text-shadow .3s ease, color .3s ease; }
+  [vec-hover~="neon"]:hover {
+    color: var(--hover-neon-text, #fff);
+    text-shadow: 0 0 .3rem var(--hover-neon-color, currentColor),
+                 0 0 .8rem var(--hover-neon-color, currentColor),
+                 0 0 1.5rem var(--hover-neon-color, currentColor);
+  }
+  [vec-hover~="border-sweep"] { position: relative; overflow: hidden; }
+  [vec-hover~="border-sweep"]::before {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(90deg, transparent 0%, var(--hover-sweep-color, currentColor) 50%, transparent 100%);
+    background-size: 200% 100%; background-position: 100% 0;
+    opacity: 0; transition: opacity .3s, background-position .5s;
+    pointer-events: none; mix-blend-mode: screen;
+  }
+  [vec-hover~="border-sweep"]:hover::before { opacity: var(--hover-sweep-strength, .5); background-position: -100% 0; }
+  [vec-hover~="slide-reveal"] { position: relative; overflow: hidden; }
+  [vec-hover~="slide-reveal"] > .reveal {
+    position: absolute; inset: 0;
+    background: var(--hover-reveal-bg, #4a6); color: var(--hover-reveal-color, #fff);
+    display: flex; align-items: center; justify-content: center;
+    transform: translateY(100%); transition: transform .3s ease;
+  }
+  [vec-hover~="slide-reveal"]:hover > .reveal { transform: translateY(0); }
+  [vec-hover-group] [vec-hover~="blur-siblings"] { transition: filter .3s ease, opacity .3s ease; }
+  [vec-hover-group]:has([vec-hover~="blur-siblings"]:hover) [vec-hover~="blur-siblings"]:not(:hover) {
+    filter: blur(var(--hover-blur-amount, 2px)); opacity: .5;
   }
 
   @media (prefers-reduced-motion: reduce) {
-
-    [vec-hover~="lift"], [vec-hover~="glow"], [vec-hover~="tilt"],
-
-    [vec-hover~="scale"], [vec-hover~="shimmer"]::after,
-
-    [vec-hover~="underline"]::after, [vec-hover~="focus"] {
-
-      transition: none;
-
-    }
-
+    [vec-hover~="lift"], [vec-hover~="glow"], [vec-hover~="tilt"], [vec-hover~="scale"],
+    [vec-hover~="shimmer"]::after, [vec-hover~="underline"]::after, [vec-hover~="focus"],
+    [vec-hover~="bounce"], [vec-hover~="pop"], [vec-hover~="rotate"], [vec-hover~="squish"],
+    [vec-hover~="neon"], [vec-hover~="border-sweep"]::before, [vec-hover~="slide-reveal"] > .reveal,
+    [vec-hover~="blur-siblings"] { transition: none; animation: none; }
   }
-
 }
-

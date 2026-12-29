@@ -1,0 +1,62 @@
+@layer vec.web {
+  [vec-link~="highlight"] {
+    position: relative; display: inline-block; padding: 0 .2em;
+    transition: color .3s ease; z-index: 1;
+  }
+  [vec-link~="highlight"]::before {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 0;
+    background: var(--link-highlight-color, #fa4);
+    z-index: -1; transition: height .25s ease;
+  }
+  [vec-link~="highlight"]:hover {
+    color: var(--link-highlight-text, #111);
+  }
+  [vec-link~="highlight"]:hover::before { height: 100%; }
+
+  [vec-link~="expand"] { display: inline-block; transition: letter-spacing .3s ease, color .3s ease; }
+  [vec-link~="expand"]:hover { letter-spacing: var(--link-expand, .1em); }
+
+  [vec-link~="strike"] { position: relative; display: inline-block; }
+  [vec-link~="strike"]::after {
+    content: ""; position: absolute; left: 50%; top: 50%;
+    width: 0; height: 2px; background: currentColor;
+    transform: translate(-50%, -50%); transition: width .3s ease;
+  }
+  [vec-link~="strike"]:hover::after { width: 100%; }
+
+  [vec-link~="color-shift"] {
+    transition: color .4s ease;
+    background-image: linear-gradient(to right, var(--link-shift-to, #4af), var(--link-shift-to, #4af));
+    background-size: 0 2px; background-position: left bottom; background-repeat: no-repeat;
+    transition: background-size .3s ease, color .3s ease;
+    text-decoration: none; display: inline-block;
+  }
+  [vec-link~="color-shift"]:hover {
+    color: var(--link-shift-to, #4af);
+    background-size: 100% 2px;
+  }
+
+  [vec-link~="arrow"]::after {
+    content: " →"; display: inline-block; transition: transform .3s ease;
+  }
+  [vec-link~="arrow"]:hover::after { transform: translateX(.3em); }
+
+  [vec-link~="swap"] {
+    position: relative; display: inline-block; overflow: hidden; vertical-align: bottom;
+  }
+  [vec-link~="swap"] > span {
+    display: block; transition: transform .3s ease;
+  }
+  [vec-link~="swap"]:hover > span {
+    transform: translateY(-100%);
+  }
+  [vec-link~="swap"] > span[data-hover]::after {
+    content: attr(data-hover); display: block; color: var(--link-swap-color, #fa4);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [vec-link~="highlight"], [vec-link~="highlight"]::before, [vec-link~="expand"],
+    [vec-link~="strike"]::after, [vec-link~="color-shift"], [vec-link~="arrow"]::after,
+    [vec-link~="swap"] > span { transition: none; }
+  }
+}

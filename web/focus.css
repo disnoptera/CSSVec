@@ -1,0 +1,46 @@
+@layer vec.web {
+  [vec-focus~="ring"]:focus {
+    outline: none;
+    animation: vec-focus-ring .4s ease-out;
+    box-shadow: 0 0 0 var(--focus-ring-width, 3px) var(--focus-ring-color, #4af);
+  }
+  @keyframes vec-focus-ring {
+    0%   { box-shadow: 0 0 0 0 var(--focus-ring-color, #4af); }
+    100% { box-shadow: 0 0 0 var(--focus-ring-width, 3px) var(--focus-ring-color, #4af); }
+  }
+
+  [vec-focus~="glow"]:focus {
+    outline: none;
+    box-shadow: 0 0 var(--focus-glow-size, 1rem) var(--focus-glow-color, #4af);
+    transition: box-shadow .3s ease;
+  }
+
+  [vec-focus~="underline"] {
+    border: none; border-bottom: 2px solid var(--vec-line, #ccc);
+    background: transparent;
+    transition: border-color .3s ease;
+  }
+  [vec-focus~="underline"]:focus {
+    outline: none;
+    border-bottom-color: var(--focus-underline-color, #4af);
+  }
+
+  [vec-focus~="scale"] { transition: transform .2s ease; }
+  [vec-focus~="scale"]:focus {
+    outline: none;
+    transform: scale(var(--focus-scale, 1.03));
+    box-shadow: 0 0 0 2px var(--focus-ring-color, #4af);
+  }
+
+  [vec-focus-within] { transition: box-shadow .3s ease; }
+  [vec-focus-within]:focus-within {
+    box-shadow: 0 0 0 2px var(--focus-ring-color, #4af);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [vec-focus~="ring"]:focus, [vec-focus~="glow"]:focus,
+    [vec-focus~="underline"], [vec-focus~="scale"], [vec-focus-within] {
+      transition: none; animation: none;
+    }
+  }
+}
