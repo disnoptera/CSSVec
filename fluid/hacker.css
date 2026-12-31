@@ -1,0 +1,139 @@
+@layer vec.fluid {
+  vec-hacker {
+    --bg: #0a1812; --bg-2: #0e221a; --fg: #00ff6a; --fg-dim: #0a4a2a;
+    --danger: #ff3355; --warn: #ffa033;
+    --font: ui-monospace, "SF Mono", Menlo, monospace;
+    --scanline-opacity: .4;
+    display: grid;
+    grid-template-rows: 2.2rem 1fr 3.5rem;
+    grid-template-columns: 1fr 22rem;
+    grid-template-areas: "tabs console" "body console" "footer console";
+    width: 100%; height: 30rem;
+    background: var(--bg); color: var(--fg);
+    font: 13px/1.5 var(--font);
+    position: relative; overflow: hidden; border-radius: .3rem; isolation: isolate;
+  }
+  vec-hacker::before {
+    content: ""; position: absolute; inset: 0;
+    background: repeating-linear-gradient(90deg,
+      transparent 0, transparent 2px,
+      rgba(0,20,10,var(--scanline-opacity)) 2px,
+      rgba(0,20,10,var(--scanline-opacity)) 3px);
+    pointer-events: none; z-index: 100;
+  }
+  vec-hacker > vec-hacker-tabs {
+    grid-area: tabs; display: flex; align-items: stretch;
+    padding-left: .5rem; gap: .2rem;
+    border-bottom: 1px solid var(--fg-dim); background: var(--bg);
+  }
+  vec-hacker vec-tab {
+    display: flex; align-items: center; padding: 0 .9rem;
+    color: var(--fg-dim); cursor: pointer; font-size: 12px;
+    border-right: 1px solid var(--fg-dim);
+  }
+  vec-hacker vec-tab[active] {
+    color: var(--fg); background: var(--bg-2);
+    text-shadow: 0 0 .3em currentColor;
+  }
+  vec-hacker vec-tab:hover { color: var(--fg); }
+  vec-hacker > vec-hacker-body {
+    grid-area: body; position: relative; padding: 2rem;
+    overflow: hidden; background: var(--bg);
+  }
+  vec-hacker vec-headline {
+    display: block; font-size: clamp(1.6rem, 4vw, 2.6rem);
+    line-height: 1.1; color: var(--fg);
+    text-shadow: 0 0 .6em rgba(0,255,106,.3);
+    font-weight: 500; max-width: 20ch;
+  }
+  vec-hacker vec-subhead {
+    display: block; margin-top: 1rem;
+    color: var(--fg); font-size: 13px;
+    max-width: 38ch; line-height: 1.5;
+  }
+  vec-hacker vec-callout {
+    position: absolute;
+    left: var(--x, 50%); top: var(--y, 50%);
+    padding: .2rem .5rem; background: var(--danger); color: #fff;
+    font: 600 11px var(--font); border-radius: .2rem;
+    white-space: nowrap; z-index: 5;
+    box-shadow: 0 .2rem .5rem rgba(0,0,0,.5);
+    transform: translate(-50%, -50%);
+    animation: vec-callout-pulse 2.8s ease-in-out infinite;
+    animation-delay: calc(var(--i, 0) * .4s);
+  }
+  vec-hacker vec-callout::before {
+    content: ""; display: inline-block;
+    width: .6em; height: .6em; margin-right: .4em;
+    background: #fff; vertical-align: middle; opacity: .9;
+  }
+  vec-hacker vec-callout[severity="orange"] { background: var(--warn); color: #1a0a00; }
+  vec-hacker vec-callout[severity="green"]  { background: var(--fg); color: #001a0a; }
+  @keyframes vec-callout-pulse {
+    0%, 85%, 100% { box-shadow: 0 .2rem .5rem rgba(0,0,0,.5), 0 0 0 0 currentColor; }
+    90%           { box-shadow: 0 .2rem .5rem rgba(0,0,0,.5), 0 0 0 .4rem transparent; }
+  }
+  vec-hacker > vec-hacker-console {
+    grid-area: console; background: var(--bg-2);
+    border-left: 1px solid var(--fg-dim);
+    padding: 2.2rem .8rem .8rem .8rem;
+    font-size: 11px; overflow: hidden;
+    position: relative; counter-reset: codeln;
+  }
+  vec-hacker vec-hacker-console::before {
+    content: "Console.log"; position: absolute;
+    top: 0; left: 0; right: 0; height: 2.2rem;
+    display: flex; align-items: center; padding-left: 1rem;
+    background: var(--bg); color: var(--fg); font-size: 12px;
+    border-bottom: 1px solid var(--fg-dim);
+    text-shadow: 0 0 .3em currentColor;
+  }
+  vec-hacker vec-code-line {
+    display: block; color: var(--fg); opacity: 0;
+    animation: vec-code-type .4s steps(20) forwards;
+    animation-delay: calc(var(--i, 0) * .25s);
+    counter-increment: codeln; position: relative; padding-left: 2.4rem;
+  }
+  vec-hacker vec-code-line::before {
+    content: counter(codeln, decimal-leading-zero);
+    position: absolute; left: 0; width: 2rem;
+    text-align: right; color: var(--fg-dim); padding-right: .4rem;
+  }
+  vec-hacker vec-code-line[dim] { color: var(--fg-dim); }
+  vec-hacker vec-code-line .k { color: #ff69b4; }
+  vec-hacker vec-code-line .s { color: #ffa033; }
+  vec-hacker vec-code-line .n { color: #88ccff; }
+  @keyframes vec-code-type {
+    from { opacity: 0; transform: translateX(-.3rem); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+  vec-hacker > vec-hacker-footer {
+    grid-area: footer; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 1rem; background: var(--bg);
+    border-top: 1px solid var(--fg-dim); gap: 1rem;
+  }
+  vec-hacker vec-pill {
+    display: inline-flex; align-items: center; gap: .4rem;
+    padding: .4rem 1rem;
+    background: var(--fg); color: var(--bg);
+    border-radius: 999px; font: 600 12px var(--font);
+    cursor: pointer; transition: transform .15s ease;
+  }
+  vec-hacker vec-pill::before {
+    content: "+"; display: inline-flex; align-items: center; justify-content: center;
+    width: 1.1rem; height: 1.1rem;
+    background: var(--bg); color: var(--fg);
+    border-radius: 50%; font-weight: 700;
+  }
+  vec-hacker vec-pill:hover { transform: scale(1.03); }
+  vec-hacker vec-nav {
+    display: inline-flex; gap: 1.2rem;
+    font-size: 12px; color: var(--fg-dim);
+  }
+  vec-hacker vec-nav > * { cursor: pointer; }
+  vec-hacker vec-nav > *:hover { color: var(--fg); }
+  @media (prefers-reduced-motion: reduce) {
+    vec-hacker vec-callout { animation: none; }
+    vec-hacker vec-code-line { animation: none; opacity: 1; }
+  }
+}

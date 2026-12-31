@@ -1,0 +1,75 @@
+@property --j         { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --t         { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --theta     { syntax: "<angle>";  inherits: true; initial-value: 0deg; }
+@property --curl-max  { syntax: "<angle>";  inherits: true; initial-value: 90deg; }
+@property --curl-R    { syntax: "<length>"; inherits: true; initial-value: 8rem; }
+@property --swing-amp { syntax: "<angle>";  inherits: true; initial-value: 20deg; }
+@property --vec-swing { syntax: "<angle>";  inherits: true; initial-value: 0deg; }
+@property --x         { syntax: "<length>"; inherits: true; initial-value: 0px; }
+@property --y         { syntax: "<length>"; inherits: true; initial-value: 0px; }
+@keyframes vec-tentacle-swing {
+  from { --vec-swing: calc(var(--swing-amp) * -1); }
+  to   { --vec-swing: var(--swing-amp); }
+}
+@layer vec.fluid {
+  vec-tentacle {
+    --n: 18; --length: 12rem; --thickness: 1.6rem;
+    --hue: 12; --sat: 55%;
+    --swing-amp: 25deg; --swing-speed: 5s;
+    --curl-max: 120deg; --curl-R: 6rem;
+    position: relative; display: inline-block;
+    width: var(--thickness); height: var(--length);
+    transform-origin: 50% 100%;
+    animation: vec-tentacle-swing var(--swing-speed) ease-in-out infinite alternate;
+    transform: rotate(var(--vec-swing));
+  }
+  vec-tentacle > vec-seg {
+    --j: 0;
+    --t: calc(var(--j) / var(--n));
+    --theta: calc(var(--t) * var(--curl-max));
+    --x: calc(var(--curl-R) * (1 - cos(var(--theta))));
+    --y: calc(var(--curl-R) * -1 * sin(var(--theta)));
+    position: absolute; left: 50%; bottom: 0;
+    --seg-size: calc((1.1 - var(--t) * .55) * var(--thickness));
+    width: var(--seg-size); height: var(--seg-size);
+    margin-left: calc(var(--seg-size) / -2);
+    margin-bottom: calc(var(--seg-size) / -2);
+    transform: translate(var(--x), var(--y));
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%,
+      hsl(var(--hue), var(--sat), calc(68% - var(--t) * 25%)) 0%,
+      hsl(var(--hue), var(--sat), calc(42% - var(--t) * 15%)) 100%);
+    z-index: calc(40 - var(--j));
+  }
+  vec-tentacle > vec-seg::before {
+    content: ""; position: absolute;
+    top: 18%; left: 18%; width: 64%; height: 64%;
+    background: #f0e8d8; border-radius: 50%;
+    opacity: var(--suckers, 1);
+  }
+  vec-tentacle > vec-seg::after {
+    content: ""; position: absolute;
+    top: 36%; left: 36%; width: 28%; height: 28%;
+    background: #c8332a; border-radius: 20%;
+    opacity: var(--suckers, 1);
+  }
+  vec-tentacle > vec-seg:nth-child(2n)::before,
+  vec-tentacle > vec-seg:nth-child(2n)::after { opacity: 0; }
+  vec-tentacle[preset="aviator"] { --hue:12;  --sat:60%; --curl-max:130deg; --curl-R:5.3rem; --swing-amp:15deg; --swing-speed:6s;  --thickness:1.8rem; --suckers:1; }
+  vec-tentacle[preset="idle"]    { --curl-max:45deg;  --curl-R:15rem;  --swing-amp:8deg;  --swing-speed:8s;  --suckers:0; }
+  vec-tentacle[preset="attack"]  { --hue:0;   --sat:70%; --curl-max:160deg; --curl-R:4.3rem; --swing-amp:50deg; --swing-speed:1.4s;--thickness:1.4rem; --suckers:1; }
+  vec-tentacle[preset="horror"]  { --hue:280; --sat:25%; --curl-max:110deg; --curl-R:6.3rem; --swing-amp:35deg; --swing-speed:3s;  --thickness:.8rem;  --suckers:0; }
+  vec-tentacle[preset="dreamy"]  { --hue:200; --sat:70%; --curl-max:80deg;  --curl-R:8.6rem; --swing-amp:15deg; --swing-speed:10s; --suckers:0; }
+  vec-tentacle[preset="whip"]    { --hue:40;  --sat:60%; --curl-max:170deg; --curl-R:4rem;   --swing-amp:60deg; --swing-speed:.9s; --thickness:1rem;   --suckers:0; }
+  vec-tentacle[from] { position: absolute; }
+  vec-tentacle[from="bottom"]       { bottom: 0; left: 50%; margin-left: calc(var(--thickness) / -2); }
+  vec-tentacle[from="bottom-left"]  { bottom: -2rem; left: -2rem; transform-origin: 100% 100%; rotate:  60deg; }
+  vec-tentacle[from="bottom-right"] { bottom: -2rem; right: -2rem; transform-origin: 0% 100%;  rotate: -60deg; }
+  vec-tentacle[from="left"]         { top: 50%; left: 0; rotate:  90deg; margin-top: calc(var(--length) / -2); }
+  vec-tentacle[from="right"]        { top: 50%; right: 0; rotate: -90deg; margin-top: calc(var(--length) / -2); }
+  vec-tentacle[from="top-left"]     { top: -2rem; left: -2rem; transform-origin: 100% 100%; rotate:  120deg; }
+  vec-tentacle[from="top-right"]    { top: -2rem; right: -2rem; transform-origin: 0% 100%;  rotate: -120deg; }
+  vec-tentacle[from="top"]          { top: 0; left: 50%; rotate: 180deg; margin-left: calc(var(--thickness) / -2); }
+  [tentacle-reactive]:hover vec-tentacle { --swing-speed: 1s; }
+  @media (prefers-reduced-motion: reduce) { vec-tentacle { animation: none; } }
+}

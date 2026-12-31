@@ -1,3 +1,8 @@
 /* fluid module entry point. */
 @import "fluid.css";
 @import "lava.css";
+@import "liquid-cube.css";
+@import "liquid-cube-3d.css";
+@import "tentacle.css";
+@import "flythrough.css";
+@import "hacker.css";

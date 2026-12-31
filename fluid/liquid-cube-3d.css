@@ -1,0 +1,71 @@
+@property --rx { syntax: "<angle>"; inherits: true; initial-value: -25deg; }
+@property --ry { syntax: "<angle>"; inherits: true; initial-value:  30deg; }
+@layer vec.fluid {
+  vec-canvas[shader=liquid] {
+    animation: vec-liquid-flow var(--liquid-speed, 14s) linear infinite;
+    filter: blur(var(--liquid-blur, .4rem));
+  }
+  vec-canvas[shader=liquid] > vec-px {
+    --t: calc(var(--vec-t) / 1deg * 0.01745329);
+    --p: calc((sin(calc((var(--u) * 3.5 + var(--t)) * 1rad))
+             + sin(calc((var(--v) * 3.5 - var(--t)) * 1rad))
+             + sin(calc(((var(--u) + var(--v)) * 4 + var(--t) * 1.5) * 1rad))
+             + sin(calc((hypot(var(--u) - .5, var(--v) - .5) * 6 - var(--t) * 2) * 1rad))) / 4);
+    background: rgb(
+      calc(255 * (.5 + .5 * sin(calc((var(--p) * 3.14159 + var(--liquid-hue-shift, 0)) * 1rad))))
+      calc(255 * (.5 + .5 * sin(calc((var(--p) * 3.14159 + 2.094 + var(--liquid-hue-shift, 0)) * 1rad))))
+      calc(255 * (.5 + .5 * sin(calc((var(--p) * 3.14159 + 4.189 + var(--liquid-hue-shift, 0)) * 1rad))))
+    );
+  }
+  vec-liquid-cube-3d {
+    --s: 12rem; --rx: -25deg; --ry: 30deg; --3d-speed: 18s;
+    position: relative; width: var(--s); height: var(--s);
+    transform-style: preserve-3d;
+    transform: rotateX(var(--rx)) rotateY(var(--ry));
+    transition: transform .8s cubic-bezier(.4,.2,.2,1);
+  }
+  vec-liquid-cube-3d[auto-tumble] { animation: vec-3d-tumble var(--3d-speed) linear infinite; }
+  @keyframes vec-3d-tumble {
+    from { transform: rotateX(-25deg) rotateY(0deg); }
+    to   { transform: rotateX(-25deg) rotateY(360deg); }
+  }
+  vec-liquid-cube-3d > * {
+    position: absolute; top: 0; left: 0;
+    width: 100%; height: 100%;
+    display: block; overflow: hidden; backface-visibility: hidden;
+  }
+  vec-liquid-cube-3d > :nth-child(1) { transform: translateZ(calc(var(--s) / 2)); }
+  vec-liquid-cube-3d > :nth-child(2) { transform: rotateY( 90deg) translateZ(calc(var(--s) / 2)); }
+  vec-liquid-cube-3d > :nth-child(3) { transform: rotateY(180deg) translateZ(calc(var(--s) / 2)); }
+  vec-liquid-cube-3d > :nth-child(4) { transform: rotateY(-90deg) translateZ(calc(var(--s) / 2)); }
+  vec-liquid-cube-3d > :nth-child(5) { transform: rotateX( 90deg) translateZ(calc(var(--s) / 2)); }
+  vec-liquid-cube-3d > :nth-child(6) { transform: rotateX(-90deg) translateZ(calc(var(--s) / 2)); }
+  vec-liquid-cube-3d vec-canvas[shader=liquid] {
+    width: 100%; height: 100%;
+    grid-template-columns: repeat(var(--cols), 1fr);
+    grid-auto-rows: 1fr; line-height: 0;
+  }
+  vec-liquid-cube-3d vec-canvas[shader=liquid] > vec-px { width: auto; height: auto; }
+  vec-liquid-cube-3d > :nth-child(1) vec-canvas { --liquid-hue-shift: 0; }
+  vec-liquid-cube-3d > :nth-child(2) vec-canvas { --liquid-hue-shift: 1.047; }
+  vec-liquid-cube-3d > :nth-child(3) vec-canvas { --liquid-hue-shift: 2.094; }
+  vec-liquid-cube-3d > :nth-child(4) vec-canvas { --liquid-hue-shift: 3.141; }
+  vec-liquid-cube-3d > :nth-child(5) vec-canvas { --liquid-hue-shift: 4.189; }
+  vec-liquid-cube-3d > :nth-child(6) vec-canvas { --liquid-hue-shift: 5.236; }
+  vec-stage:has(vec-liquid-cube-3d) { position: relative; }
+  vec-stage > vec-zone { position: absolute; z-index: 10; background: transparent; }
+  vec-stage > vec-zone[zone="top"]    { top:0; left:0; right:0; height: 28%; }
+  vec-stage > vec-zone[zone="bottom"] { bottom:0; left:0; right:0; height: 28%; }
+  vec-stage > vec-zone[zone="left"]   { top:28%; bottom:28%; left:0; width: 28%; }
+  vec-stage > vec-zone[zone="right"]  { top:28%; bottom:28%; right:0; width: 28%; }
+  vec-stage > vec-zone[zone="center"] { top:28%; bottom:28%; left:28%; right:28%; }
+  vec-stage:has(vec-zone[zone="top"]:hover)    vec-liquid-cube-3d { --rx: -70deg; }
+  vec-stage:has(vec-zone[zone="bottom"]:hover) vec-liquid-cube-3d { --rx:  30deg; }
+  vec-stage:has(vec-zone[zone="left"]:hover)   vec-liquid-cube-3d { --ry: -50deg; }
+  vec-stage:has(vec-zone[zone="right"]:hover)  vec-liquid-cube-3d { --ry: 110deg; }
+  vec-stage:has(vec-zone[zone="center"]:hover) vec-liquid-cube-3d { transform: rotateX(var(--rx)) rotateY(var(--ry)) scale(1.12); }
+  @media (prefers-reduced-motion: reduce) {
+    vec-canvas[shader=liquid] { animation: none; }
+    vec-liquid-cube-3d[auto-tumble] { animation: none; }
+  }
+}

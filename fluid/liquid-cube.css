@@ -1,0 +1,64 @@
+@property --vec-t { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+@keyframes vec-liquid-flow { from { --vec-t: 0deg; } to { --vec-t: 360deg; } }
+@layer vec.fluid {
+  vec-liquid-cube {
+    --w: 26rem; --h: 24rem; --radius: 1.6rem; --speed: 10s;
+    position: relative; display: inline-block;
+    width: var(--w); height: var(--h);
+    border-radius: var(--radius); overflow: hidden; isolation: isolate;
+    box-shadow: 0 2rem 4rem rgba(0,0,0,.18), 0 .3rem .8rem rgba(0,0,0,.12);
+    background:
+      radial-gradient(ellipse 80% 50% at 20% 100%, #d8d8d8 0%, transparent 60%),
+      radial-gradient(ellipse 60% 70% at 100% 30%, #ededed 0%, transparent 55%),
+      linear-gradient(135deg, #0a0a0a 0%, #2a2a2a 25%, #0d0d0d 55%, #3a3a3a 78%, #060606 100%);
+  }
+  vec-liquid-cube::before {
+    content: ""; position: absolute;
+    top: -20%; left: -20%; right: -20%; bottom: -20%;
+    background:
+      radial-gradient(ellipse 70% 25% at 50% 50%, hsla(0,0%,100%,1) 0%, hsla(0,0%,100%,.95) 15%, hsla(200,100%,85%,.7) 35%, transparent 55%),
+      radial-gradient(ellipse 80% 30% at 50% 60%, hsla(40,100%,60%,.9) 15%, hsla(25,100%,55%,.5) 35%, transparent 60%),
+      radial-gradient(ellipse 80% 30% at 50% 40%, hsla(220,100%,70%,.8) 15%, hsla(260,100%,75%,.4) 35%, transparent 60%);
+    transform: rotate(-18deg) translateY(-6%);
+    mix-blend-mode: screen; z-index: 2; pointer-events: none;
+    filter: blur(.2rem);
+    animation: vec-chrome-dispersion var(--speed) ease-in-out infinite alternate;
+  }
+  @keyframes vec-chrome-dispersion {
+    0%   { transform: rotate(-22deg) translate(-4%, -8%) scale(1); }
+    50%  { transform: rotate(-15deg) translate(2%, 0)    scale(1.08); }
+    100% { transform: rotate(-20deg) translate(-6%, 4%)  scale(1.02); }
+  }
+  vec-liquid-cube > vec-terminal-text {
+    position: absolute; top: 2.5rem; left: 1.5rem;
+    color: hsla(0,0%,100%,.55);
+    font: .75rem/1.5 ui-monospace, Menlo, monospace;
+    white-space: pre-line; z-index: 1; pointer-events: none; mix-blend-mode: screen;
+  }
+  vec-liquid-cube > vec-dots {
+    position: absolute; top: .9rem; left: 1rem;
+    display: flex; gap: .35rem; z-index: 3;
+  }
+  vec-liquid-cube > vec-dots::before,
+  vec-liquid-cube > vec-dots::after,
+  vec-liquid-cube > vec-dots > span {
+    content: ""; display: block;
+    width: .5rem; height: .5rem; border-radius: 50%;
+    background: hsla(0,0%,100%,.25);
+  }
+  vec-liquid-cube > vec-prompt {
+    position: absolute; bottom: 1rem; left: 50%;
+    transform: translateX(-50%);
+    display: flex; align-items: center; gap: .5rem;
+    padding: .35rem .8rem;
+    background: hsla(0,0%,100%,.85); color: #2a2a2a;
+    font: 500 .72rem ui-monospace, Menlo, monospace;
+    border-radius: .5rem;
+    box-shadow: 0 .3rem .8rem rgba(0,0,0,.25);
+    z-index: 4; white-space: nowrap;
+  }
+  vec-liquid-cube > vec-prompt::before { content: "press return"; opacity: .7; }
+  vec-liquid-cube > vec-prompt::after  { content: "to run"; opacity: .9; }
+  vec-liquid-cube:hover::before { animation-duration: calc(var(--speed) * .4); }
+  @media (prefers-reduced-motion: reduce) { vec-liquid-cube::before { animation: none; } }
+}
